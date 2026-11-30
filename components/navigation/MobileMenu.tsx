@@ -105,7 +105,7 @@ export default function MobileMenu() {
               </Link>
             </nav>
             <div className="mt-3">
-              <SearchBar mobile />
+              <SearchBar mobile onResultNavigate={() => setOpen(false)} />
             </div>
           </div>
         )}

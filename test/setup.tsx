@@ -58,14 +58,27 @@ jest.mock("next/link", () => ({
     children,
     href,
     onClick,
+    onNavigate,
     ...props
-  }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => (
+  }: React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+    href: string;
+    onNavigate?: () => void;
+  }) => (
     <a
       href={href}
       {...props}
       onClick={(event) => {
-        event.preventDefault();
         onClick?.(event);
+        if (
+          !event.defaultPrevented &&
+          !event.metaKey &&
+          !event.ctrlKey &&
+          !event.shiftKey &&
+          !event.altKey
+        ) {
+          onNavigate?.();
+        }
+        event.preventDefault();
       }}
     >
       {children}
