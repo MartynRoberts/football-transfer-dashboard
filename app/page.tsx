@@ -1,5 +1,4 @@
 import HomeDashboard from "@/components/dashboard/HomeDashboard";
-import { getHomePageData } from "@/lib/dashboard/get-home-page-data";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 const homeMetadata = createPageMetadata({
@@ -16,8 +15,6 @@ export const metadata = {
 
 export const revalidate = 60;
 
-export default async function HomePage() {
-  const data = await getHomePageData();
-
-  return <HomeDashboard data={data} />;
+export default function HomePage() {
+  return <HomeDashboard />;
 }

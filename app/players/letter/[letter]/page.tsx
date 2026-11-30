@@ -127,11 +127,11 @@ export default async function PlayersByLetterPage({
           <p className="text-slate-600">No players found for {letter}.</p>
         ) : (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {players.map((player) => (
+            {players.map((player, index) => (
               <Link
                 key={player.id}
                 href={`/players/${player.slug}`}
-                className="card-link defer-card relative flex min-h-28 items-stretch overflow-hidden !py-0 !pr-0"
+                className={`card-link relative flex min-h-28 items-stretch overflow-hidden !py-0 !pr-0${index >= 6 ? " defer-card" : ""}`}
               >
                 <div className="min-w-0 flex-1 py-4 pr-28">
                   <h2 className="font-bold break-words">
@@ -151,6 +151,7 @@ export default async function PlayersByLetterPage({
                 <PlayerCardImage
                   src={player.imageUrl}
                   playerName={player.name}
+                  preload={index === 0}
                   fillCard
                   overlayCard
                 />
