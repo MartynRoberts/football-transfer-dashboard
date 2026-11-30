@@ -13,9 +13,6 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
   const navRef = useRef<HTMLElement>(null);
   const hasScrollIntentRef = useRef(false);
   const navigationTargetRef = useRef<string | null>(null);
-  const navigationTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(
-    null,
-  );
 
   useEffect(() => {
     const getAvailableSections = () =>
@@ -34,22 +31,9 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
         hasScrollIntentRef.current &&
         maximumScrollY > 0 &&
         Math.abs(window.scrollY - maximumScrollY) <= 4;
-      const navigationTarget = navigationTargetRef.current;
-
-      if (navigationTarget) {
-        const target = document.getElementById(navigationTarget);
-        const targetReached =
-          target && Math.abs(target.getBoundingClientRect().top - 120) <= 12;
-        const targetIsLast =
-          sections[sections.length - 1]?.id === navigationTarget;
-
-        if (!targetReached && !(atPageBottom && targetIsLast)) {
-          setActiveId(navigationTarget);
-          return;
-        }
-
-        navigationTargetRef.current = null;
-      }
+      // Smooth scrolling and deferred layout can both move sections after a link
+      // is activated. Resume scroll tracking when the user takes over scrolling.
+      if (navigationTargetRef.current) return;
 
       // Streaming content can briefly report zeroed section geometry while
       // the browser is laying it out. At the top of the page the first item
@@ -102,6 +86,12 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
     };
     const recordScrollIntent = () => {
       hasScrollIntentRef.current = true;
+      navigationTargetRef.current = null;
+    };
+    const recordPointerIntent = (event: PointerEvent) => {
+      // Pointer presses on the document root can start a scrollbar drag.
+      hasScrollIntentRef.current = true;
+      if (event.target === document.documentElement) recordScrollIntent();
     };
     const recordKeyboardScrollIntent = (event: KeyboardEvent) => {
       if (
@@ -115,8 +105,8 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
     updateNavigationState();
     window.addEventListener("scroll", updateNavigationState, { passive: true });
     window.addEventListener("wheel", recordScrollIntent, { passive: true });
-    window.addEventListener("touchstart", recordScrollIntent, { passive: true });
-    window.addEventListener("pointerdown", recordScrollIntent, { passive: true });
+    window.addEventListener("touchmove", recordScrollIntent, { passive: true });
+    window.addEventListener("pointerdown", recordPointerIntent, { passive: true });
     window.addEventListener("keydown", recordKeyboardScrollIntent);
 
     return () => {
@@ -124,13 +114,9 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
       mutationObserver.disconnect();
       window.removeEventListener("scroll", updateNavigationState);
       window.removeEventListener("wheel", recordScrollIntent);
-      window.removeEventListener("touchstart", recordScrollIntent);
-      window.removeEventListener("pointerdown", recordScrollIntent);
+      window.removeEventListener("touchmove", recordScrollIntent);
+      window.removeEventListener("pointerdown", recordPointerIntent);
       window.removeEventListener("keydown", recordKeyboardScrollIntent);
-
-      if (navigationTimeoutRef.current) {
-        clearTimeout(navigationTimeoutRef.current);
-      }
     };
   }, [items]);
 
@@ -153,14 +139,6 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
   function navigateTo(id: string) {
     hasScrollIntentRef.current = true;
     navigationTargetRef.current = id;
-
-    if (navigationTimeoutRef.current) {
-      clearTimeout(navigationTimeoutRef.current);
-    }
-
-    navigationTimeoutRef.current = setTimeout(() => {
-      navigationTargetRef.current = null;
-    }, 2000);
 
     setActiveId(id);
     const section = document.getElementById(id);
@@ -205,7 +183,10 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
         <button
           type="button"
           className="back-to-top"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => {
+            navigationTargetRef.current = null;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
           aria-label="Back to top"
         >
           ↑ <span className="hidden sm:inline">Top</span>

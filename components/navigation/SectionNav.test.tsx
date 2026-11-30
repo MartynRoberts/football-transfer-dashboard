@@ -165,6 +165,26 @@ describe("SectionNav", () => {
     expect(window.location.hash).toBe("#transfers");
   });
 
+  it("keeps the chosen section active through layout shifts until manual scrolling", async () => {
+    const user = userEvent.setup();
+    renderNav();
+    const overview = screen.getByRole("link", { name: "Overview" });
+    const transfers = screen.getByRole("link", { name: "Transfers" });
+    await user.click(transfers);
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 880 });
+    const target = document.getElementById("transfers")!;
+    target.getBoundingClientRect = jest.fn(() => ({ top: 120 }) as DOMRect);
+    act(() => fireEvent.scroll(window));
+
+    target.getBoundingClientRect = jest.fn(() => ({ top: 310 }) as DOMRect);
+    act(() => fireEvent.scroll(window));
+    expect(transfers).toHaveAttribute("aria-current", "location");
+
+    fireEvent.wheel(window, { deltaY: -60 });
+    act(() => fireEvent.scroll(window));
+    expect(overview).toHaveAttribute("aria-current", "location");
+  });
+
   it("moves focus to the destination heading after keyboard activation", async () => {
     const user = userEvent.setup();
     renderNav();
