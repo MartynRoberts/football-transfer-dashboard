@@ -20,6 +20,7 @@ describe("ClubLogo", () => {
       "src",
       expect.stringContaining("/api/images/club-logo?url="),
     );
-    expect(image).toHaveAttribute("sizes", "24px");
+    expect(image).toHaveAttribute("width", "24");
+    expect(image).toHaveAttribute("height", "24");
   });
 });
