@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 
 interface PlayerCardImageProps {
   src: string | null;
@@ -17,15 +17,33 @@ export default function PlayerCardImage({
 }: PlayerCardImageProps) {
   const showPlayerImage = Boolean(src);
 
+  if (fillCard && overlayCard) {
+    // The directory uses a fixed-width slot, so two density candidates suffice.
+    const { props } = getImageProps({
+      src: src || "/images/player-placeholder.png",
+      alt: src ? playerName + " profile" : "",
+      width: 96,
+      height: 112,
+      loading: preload ? "eager" : "lazy",
+      fetchPriority: preload ? "high" : undefined,
+    });
+
+    return (
+      <div className="absolute inset-y-0 right-0 w-24">
+        {/* eslint-disable-next-line @next/next/no-img-element -- getImageProps supplies optimized sources. */}
+        <img
+          {...props}
+          alt={props.alt}
+          aria-hidden={!src || undefined}
+          className="absolute inset-0 size-full object-cover object-center"
+        />
+      </div>
+    );
+  }
+
   if (fillCard) {
     return (
-      <div
-        className={
-          overlayCard
-            ? "absolute inset-y-0 right-0 w-24"
-            : "relative w-24 min-h-28 shrink-0 self-stretch"
-        }
-      >
+      <div className="relative w-24 min-h-28 shrink-0 self-stretch">
         <Image
           src={showPlayerImage ? src! : "/images/player-placeholder.png"}
           alt={showPlayerImage ? `${playerName} profile` : ""}

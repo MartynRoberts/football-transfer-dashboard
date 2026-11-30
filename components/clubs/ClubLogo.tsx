@@ -24,7 +24,6 @@ export default function ClubLogo({
         alt={`${name} badge`}
         width={size}
         height={size}
-        sizes={`${size}px`}
         preload={preload}
         fetchPriority={preload ? "high" : "auto"}
         className="size-full object-contain"
