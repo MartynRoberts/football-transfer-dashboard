@@ -65,7 +65,7 @@ export default async function PlayerPage({ params }: PlayerPageProps) {
       items={[
         { id: "overview", label: "Overview" },
         { id: "market-value", label: "Market value" },
-        { id: "appearances", label: "Appearances" },
+        ...(player.metric ? [{ id: "appearances", label: "Appearances" }] : []),
         { id: "performance", label: "Goals & assists" },
         { id: "discipline", label: "Discipline" },
         { id: "injuries", label: "Injuries" },
@@ -90,9 +90,11 @@ export default async function PlayerPage({ params }: PlayerPageProps) {
           position={player.position}
         />
       </div>
-      <div id="appearances" className="section-anchor defer-offscreen">
-        <AppearanceMetrics metric={player.metric} />
-      </div>
+      {player.metric && (
+        <div id="appearances" className="section-anchor defer-offscreen">
+          <AppearanceMetrics metric={player.metric} />
+        </div>
+      )}
       <div id="performance" className="section-anchor defer-offscreen">
         <GoalsAndAssists seasons={data.seasonPerformances} />
       </div>

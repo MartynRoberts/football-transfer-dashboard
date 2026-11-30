@@ -18,7 +18,14 @@ export default async function ClubAvailabilitySection({
     season,
   });
 
-  if (!data) return null;
+  if (!data) {
+    return (
+      <section>
+        <h2 className="section-title">Availability and discipline</h2>
+        <p className="text-slate-600">No squad availability data is available.</p>
+      </section>
+    );
+  }
 
   return (
     <SquadAvailabilityDiscipline
@@ -32,7 +39,7 @@ export default async function ClubAvailabilitySection({
 
 export function ClubAvailabilitySkeleton() {
   return (
-    <section aria-label="Loading squad availability" className="space-y-4">
+    <section aria-busy="true" aria-label="Loading squad availability" className="space-y-4">
       <div className="h-8 w-64 animate-pulse bg-slate-100" />
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="h-64 animate-pulse bg-slate-100" />

@@ -3,9 +3,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ClubName from "@/components/clubs/ClubName";
 import PlayerCardImage from "@/components/players/PlayerCardImage";
+import PlayerList from "@/components/players/PlayerList";
 
 import { prisma } from "@/lib/prisma";
-import { PLAYER_ALPHABET } from "@/lib/players/player-list";
+import { PLAYER_ALPHABET, PLAYER_LIST_ID } from "@/lib/players/player-list";
 import { TOP_FIVE_LEAGUE_IDS } from "@/lib/sync/scope";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
@@ -98,7 +99,7 @@ export default async function PlayersByLetterPage({
     <main id="main-content" tabIndex={-1} className="app-page">
       <div className="mb-6 flex items-start justify-between gap-4">
         <div>
-          <h1 className="page-title">Players: {letter}</h1>
+          <h1 id="player-letter-heading" className="page-title">Players: {letter}</h1>
 
           <p className="mt-1 text-sm text-slate-600">
             {players.length.toLocaleString()}{" "}
@@ -106,51 +107,58 @@ export default async function PlayersByLetterPage({
           </p>
         </div>
 
-        <Link
-          href="/players"
-          className="text-brand shrink-0 text-sm font-medium hover:underline"
-        >
-          All letters
-        </Link>
+        <div className="relative shrink-0 text-right">
+          <Link href="/players" className="text-sm font-medium text-brand hover:underline">
+            All letters
+          </Link>
+          <a
+            href={"#" + PLAYER_LIST_ID}
+            className="sr-only text-sm font-medium text-brand focus:not-sr-only focus:absolute focus:top-full focus:right-0 focus:mt-1 focus:w-max focus:whitespace-nowrap"
+          >
+            Skip to player list
+          </a>
+        </div>
       </div>
 
       <AlphabetNav activeLetter={letter} />
 
-      {players.length === 0 ? (
-        <p className="mt-8 text-slate-600">No players found for {letter}.</p>
-      ) : (
-        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {players.map((player) => (
-            <Link
-              key={player.id}
-              href={`/players/${player.slug}`}
-              className="card-link defer-card relative flex min-h-28 items-stretch overflow-hidden !py-0 !pr-0"
-            >
-              <div className="min-w-0 flex-1 py-4 pr-28">
-                <h2 className="font-bold break-words">
-                  {player.sortName ?? player.name}
-                </h2>
+      <PlayerList>
+        {players.length === 0 ? (
+          <p className="text-slate-600">No players found for {letter}.</p>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {players.map((player) => (
+              <Link
+                key={player.id}
+                href={`/players/${player.slug}`}
+                className="card-link defer-card relative flex min-h-28 items-stretch overflow-hidden !py-0 !pr-0"
+              >
+                <div className="min-w-0 flex-1 py-4 pr-28">
+                  <h2 className="font-bold break-words">
+                    {player.sortName ?? player.name}
+                  </h2>
 
-                {player.currentClub ? (
-                  <ClubName
-                    club={player.currentClub}
-                    size={18}
-                    className="mt-1 text-sm text-slate-600"
-                  />
-                ) : (
-                  <p className="text-sm text-slate-600">No current club</p>
-                )}
-              </div>
-              <PlayerCardImage
-                src={player.imageUrl}
-                playerName={player.name}
-                fillCard
-                overlayCard
-              />
-            </Link>
-          ))}
-        </div>
-      )}
+                  {player.currentClub ? (
+                    <ClubName
+                      club={player.currentClub}
+                      size={18}
+                      className="mt-1 text-sm text-slate-600"
+                    />
+                  ) : (
+                    <p className="text-sm text-slate-600">No current club</p>
+                  )}
+                </div>
+                <PlayerCardImage
+                  src={player.imageUrl}
+                  playerName={player.name}
+                  fillCard
+                  overlayCard
+                />
+              </Link>
+            ))}
+          </div>
+        )}
+      </PlayerList>
     </main>
   );
 }
@@ -166,9 +174,9 @@ function AlphabetNav({ activeLetter }: { activeLetter: string }) {
           const isActive = letter === activeLetter;
 
           return (
-            <Link
+            <a
               key={letter}
-              href={`/players/letter/${letter.toLowerCase()}`}
+              href={`/players/letter/${letter.toLowerCase()}#${PLAYER_LIST_ID}`}
               aria-current={isActive ? "page" : undefined}
               className={[
                 "flex h-8 w-8 items-center justify-center rounded text-sm font-semibold transition",
@@ -178,7 +186,7 @@ function AlphabetNav({ activeLetter }: { activeLetter: string }) {
               ].join(" ")}
             >
               {letter}
-            </Link>
+            </a>
           );
         })}
       </div>

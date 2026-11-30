@@ -7,12 +7,37 @@ export interface SectionNavItem {
   label: string;
 }
 
+const headingSelector = "h1, h2, h3, h4, h5, h6";
+
+function focusSection(section: HTMLElement) {
+  const destination = section.matches(headingSelector)
+    ? section
+    : section.querySelector<HTMLElement>(headingSelector) ?? section;
+  if (!destination.hasAttribute("tabindex")) destination.tabIndex = -1;
+  destination.focus({ preventScroll: true });
+}
+
+function revealSection(section: HTMLElement, behavior: ScrollBehavior) {
+  focusSection(section);
+  section.scrollIntoView({ behavior });
+}
+
+function getScrollBehavior(clickCount: number): ScrollBehavior {
+  const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  return clickCount === 0 || prefersReducedMotion ? "auto" : "smooth";
+}
+
 export default function SectionNav({ items }: { items: SectionNavItem[] }) {
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
   const [showBackToTop, setShowBackToTop] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const hasScrollIntentRef = useRef(false);
   const navigationTargetRef = useRef<string | null>(null);
+  const pendingNavigationRef = useRef<{
+    id: string;
+    origin: Element | null;
+    behavior: ScrollBehavior;
+  } | null>(null);
 
   useEffect(() => {
     const getAvailableSections = () =>
@@ -77,7 +102,24 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
     };
     observeAvailableSections();
 
-    const mutationObserver = new MutationObserver(observeAvailableSections);
+    const mutationObserver = new MutationObserver(() => {
+      observeAvailableSections();
+      const pending = pendingNavigationRef.current;
+      if (!pending) return;
+
+      if (document.activeElement !== pending.origin) {
+        pendingNavigationRef.current = null;
+        navigationTargetRef.current = null;
+        updateActiveSection();
+        return;
+      }
+
+      const target = document.getElementById(pending.id);
+      if (!target || target.querySelector('[aria-busy="true"]')) return;
+
+      pendingNavigationRef.current = null;
+      revealSection(target, pending.behavior);
+    });
     mutationObserver.observe(document.body, { childList: true, subtree: true });
 
     const updateNavigationState = () => {
@@ -87,6 +129,7 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
     const recordScrollIntent = () => {
       hasScrollIntentRef.current = true;
       navigationTargetRef.current = null;
+      pendingNavigationRef.current = null;
     };
     const recordPointerIntent = (event: PointerEvent) => {
       // Pointer presses on the document root can start a scrollbar drag.
@@ -136,20 +179,17 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
     list.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
   }, [activeId]);
 
-  function navigateTo(id: string) {
+  function navigateTo(id: string, behavior: ScrollBehavior) {
     hasScrollIntentRef.current = true;
     navigationTargetRef.current = id;
 
     setActiveId(id);
     const section = document.getElementById(id);
-    if (section) {
-      const destination = section.matches("h1, h2, h3, h4, h5, h6")
-        ? section
-        : section.querySelector<HTMLElement>("h1, h2, h3, h4, h5, h6") ?? section;
-
-      if (!destination.hasAttribute("tabindex")) destination.tabIndex = -1;
-      destination.focus({ preventScroll: true });
-      section.scrollIntoView({ behavior: "smooth" });
+    pendingNavigationRef.current = null;
+    if (section && !section.querySelector('[aria-busy="true"]')) {
+      revealSection(section, behavior);
+    } else {
+      pendingNavigationRef.current = { id, origin: document.activeElement, behavior };
     }
     window.history.replaceState(null, "", `#${id}`);
   }
@@ -170,7 +210,7 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
               className="section-nav-link"
               onClick={(event) => {
                 event.preventDefault();
-                navigateTo(item.id);
+                navigateTo(item.id, getScrollBehavior(event.detail));
               }}
             >
               {item.label}
@@ -183,9 +223,14 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
         <button
           type="button"
           className="back-to-top"
-          onClick={() => {
+          onClick={(event) => {
             navigationTargetRef.current = null;
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            pendingNavigationRef.current = null;
+            const overview = document.getElementById(items[0]?.id ?? "");
+            const destination = overview ?? document.getElementById("main-content");
+            if (destination) focusSection(destination);
+            window.history.replaceState(null, "", window.location.pathname + window.location.search);
+            window.scrollTo({ top: 0, behavior: getScrollBehavior(event.detail) });
           }}
           aria-label="Back to top"
         >

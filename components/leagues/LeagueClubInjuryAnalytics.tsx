@@ -42,5 +42,5 @@ export default async function LeagueClubInjuryAnalytics({
 }
 
 export function LeagueClubInjuryAnalyticsSkeleton() {
-  return <div className="h-96 animate-pulse bg-slate-100" />;
+  return <div aria-busy="true" className="h-96 animate-pulse bg-slate-100" />;
 }

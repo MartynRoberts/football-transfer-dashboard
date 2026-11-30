@@ -1,6 +1,4 @@
-import Link from "next/link";
-
-import { PLAYER_ALPHABET } from "@/lib/players/player-list";
+import { PLAYER_ALPHABET, PLAYER_LIST_ID } from "@/lib/players/player-list";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
@@ -22,13 +20,13 @@ export default function PlayersPage() {
         className="grid grid-cols-6 gap-2 sm:grid-cols-9 md:grid-cols-13"
       >
         {PLAYER_ALPHABET.map((letter) => (
-          <Link
+          <a
             key={letter}
-            href={`/players/letter/${letter.toLowerCase()}`}
+            href={`/players/letter/${letter.toLowerCase()}#${PLAYER_LIST_ID}`}
             className="card-link flex aspect-square items-center justify-center text-lg font-semibold"
           >
             {letter}
-          </Link>
+          </a>
         ))}
       </nav>
     </main>
