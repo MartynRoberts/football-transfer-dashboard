@@ -48,7 +48,8 @@ export default function LeagueIdentity({
           height={width}
           preload={imagePreload}
           fetchPriority={imagePreload ? "high" : "auto"}
-          className="object-contain"
+          style={{ width, height: width }}
+          className="shrink-0 object-contain"
         />
       )}
 

@@ -29,7 +29,7 @@ export default function PlayerHeader({
         id="overview"
         className="section-anchor flex w-full flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
       >
-        <div className="flex min-w-0 min-h-28 items-stretch gap-4 [&>img]:ml-0 sm:gap-6">
+        <div className="flex min-w-0 min-h-28 items-stretch gap-4 sm:gap-6">
           <PlayerCardImage
             src={player.imageUrl}
             playerName={player.name}

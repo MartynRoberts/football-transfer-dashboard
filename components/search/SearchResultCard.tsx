@@ -66,6 +66,7 @@ function ResultImage({
         alt={`${result.name} logo`}
         width={size}
         height={size}
+        style={{ width: size, height: size }}
         className="shrink-0 object-contain"
       />
     ) : null;
@@ -80,7 +81,8 @@ function ResultImage({
       height={size}
       sizes={`${size}px`}
       aria-hidden={showPlayerImage ? undefined : "true"}
-      className="shrink-0 rounded-md object-cover object-top"
+      style={{ width: size, height: size }}
+      className="shrink-0 rounded-md object-cover object-center"
       onError={() => setPlayerImageFailed(true)}
     />
   );

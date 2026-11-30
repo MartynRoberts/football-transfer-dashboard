@@ -19,21 +19,24 @@ export default function PlayerCardImage({
 
   if (fillCard) {
     return (
-      <Image
-        src={showPlayerImage ? src! : "/images/player-placeholder.png"}
-        alt={showPlayerImage ? `${playerName} profile` : ""}
-        width={96}
-        height={112}
-        sizes="96px"
-        aria-hidden={showPlayerImage ? undefined : "true"}
-        preload={preload}
-        fetchPriority={preload ? "high" : "auto"}
+      <div
         className={
           overlayCard
-            ? "absolute inset-y-0 right-0 h-full w-24 object-cover object-top"
-            : "ml-auto h-full w-24 shrink-0 self-stretch object-cover object-top"
+            ? "absolute inset-y-0 right-0 w-24"
+            : "relative w-24 min-h-28 shrink-0 self-stretch"
         }
-      />
+      >
+        <Image
+          src={showPlayerImage ? src! : "/images/player-placeholder.png"}
+          alt={showPlayerImage ? `${playerName} profile` : ""}
+          fill
+          sizes="96px"
+          aria-hidden={showPlayerImage ? undefined : "true"}
+          preload={preload}
+          fetchPriority={preload ? "high" : "auto"}
+          className="object-cover object-center"
+        />
+      </div>
     );
   }
 
