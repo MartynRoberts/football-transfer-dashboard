@@ -9,6 +9,7 @@ import SearchResultCard, {
 
 interface SearchBarProps {
   mobile?: boolean;
+  onResultNavigate?: () => void;
 }
 
 interface SearchResult extends SearchResultCardData {
@@ -29,7 +30,10 @@ interface SearchResponse {
   >;
 }
 
-export default function SearchBar({ mobile = false }: SearchBarProps) {
+export default function SearchBar({
+  mobile = false,
+  onResultNavigate,
+}: SearchBarProps) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -76,6 +80,11 @@ export default function SearchBar({ mobile = false }: SearchBarProps) {
   function closeSuggestions() {
     setOpen(false);
     setActiveIndex(-1);
+  }
+
+  function navigateToResult() {
+    closeSuggestions();
+    onResultNavigate?.();
   }
 
   useEffect(() => {
@@ -180,6 +189,7 @@ export default function SearchBar({ mobile = false }: SearchBarProps) {
               );
             } else if (event.key === "Enter" && activeOption) {
               event.preventDefault();
+              navigateToResult();
               window.location.assign(resultHref(activeOption));
             }
           }}
@@ -212,7 +222,7 @@ export default function SearchBar({ mobile = false }: SearchBarProps) {
                   aria-selected={activeIndex === index}
                   tabIndex={-1}
                   onMouseDown={(event) => event.preventDefault()}
-                  onClick={closeSuggestions}
+                  onNavigate={navigateToResult}
                   className={`block px-3 py-2 no-underline ${activeIndex === index ? "bg-sky-50" : "hover:bg-slate-50"}`}
                 >
                   <SearchResultCard result={result} compact />
@@ -227,7 +237,7 @@ export default function SearchBar({ mobile = false }: SearchBarProps) {
           <Link
             href={`/search?q=${encodeURIComponent(query.trim())}`}
             className="mt-1 block border-t border-slate-200 px-3 pt-2 text-sm font-medium text-brand"
-            onClick={closeSuggestions}
+            onNavigate={navigateToResult}
           >
             View all results
           </Link>
