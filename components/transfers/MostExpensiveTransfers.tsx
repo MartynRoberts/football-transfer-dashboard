@@ -1,3 +1,4 @@
+import { useId } from "react";
 import Link from "next/link";
 import ClubName, { type ClubNameData } from "@/components/clubs/ClubName";
 import TransferValueRating from "@/components/transfers/TransferValueRating";
@@ -33,47 +34,50 @@ export default function MostExpensiveTransfers({
   transfers: ExpensiveTransfer[];
   season: string;
 }) {
+  const headingId = useId();
+
   return (
     <section>
       <div className="mb-4">
-        <h2 className="section-title mb-0">Most expensive player transfers</h2>
+        <h2 className="section-title mb-0" id={headingId}>Most expensive player transfers</h2>
 
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-600">
           {season} — highest known transfer fees involving top-five league
           clubs.
         </p>
       </div>
 
       {transfers.length === 0 ? (
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-600">
           No current-season transfer fee data available.
         </p>
       ) : (
         <div className="mobile-card-table overflow-x-auto">
-          <table className="w-full border">
-            <thead>
-              <tr className="border-b bg-gray-100">
-                <th className="p-3 text-left">#</th>
-                <th className="p-3 text-left">Player</th>
-                <th className="p-3 text-left">From</th>
-                <th className="p-3 text-left">To</th>
-                <th className="p-3 text-left">Fee</th>
-                <th className="p-3 text-left">Valuation</th>
-                <th className="min-w-44 p-4 text-left">Value rating</th>
+          <table className="w-full border" role="table" aria-labelledby={headingId}>
+            <thead role="rowgroup">
+              <tr role="row" className="border-b bg-gray-100">
+                <th role="columnheader" scope="col" className="p-3 text-left">#</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">Player</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">From</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">To</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">Fee</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">Valuation</th>
+                <th role="columnheader" scope="col" className="min-w-44 p-4 text-left">Value rating</th>
               </tr>
             </thead>
 
-            <tbody>
+            <tbody role="rowgroup">
               {transfers.map((transfer, index) => (
-                <tr key={transfer.id} className="border-b">
-                  <td
-                    data-label="Rank"
-                    className="p-3 font-semibold text-slate-400"
-                  >
+                <tr role="row" key={transfer.id} className="border-b">
+                  <td role="cell"
+                    className="p-3 font-semibold text-slate-600"
+>
+                    <span className="table-card-label" aria-hidden="true">Rank</span>
                     {index + 1}
                   </td>
 
-                  <td data-label="Player" className="p-3">
+                  <td role="cell" className="p-3">
+                    <span className="table-card-label" aria-hidden="true">Player</span>
                     <Link
                       href={`/players/${transfer.player.slug}`}
                       className="text-brand font-medium hover:underline"
@@ -82,7 +86,8 @@ export default function MostExpensiveTransfers({
                     </Link>
                   </td>
 
-                  <td data-label="From" className="p-3">
+                  <td role="cell" className="p-3">
+                    <span className="table-card-label" aria-hidden="true">From</span>
                     {transfer.fromClub ? (
                       <Link
                         href={`/clubs/${transfer.fromClub.slug}`}
@@ -95,7 +100,8 @@ export default function MostExpensiveTransfers({
                     )}
                   </td>
 
-                  <td data-label="To" className="p-3">
+                  <td role="cell" className="p-3">
+                    <span className="table-card-label" aria-hidden="true">To</span>
                     {transfer.toClub ? (
                       <Link
                         href={`/clubs/${transfer.toClub.slug}`}
@@ -108,20 +114,22 @@ export default function MostExpensiveTransfers({
                     )}
                   </td>
 
-                  <td
-                    data-label="Fee"
+                  <td role="cell"
                     className="whitespace-nowrap p-3 font-semibold"
-                  >
+>
+                    <span className="table-card-label" aria-hidden="true">Fee</span>
                     {formatPounds(transfer.fee)}
                   </td>
 
-                  <td data-label="Valuation" className="whitespace-nowrap p-3">
+                  <td role="cell" className="whitespace-nowrap p-3">
+                    <span className="table-card-label" aria-hidden="true">Valuation</span>
                     {transfer.marketValue === null
                       ? "-"
                       : formatPounds(transfer.marketValue)}
                   </td>
 
-                  <td data-label="Rating" className="min-w-44 p-4">
+                  <td role="cell" data-label="Rating" className="min-w-44 p-4">
+                    <span className="table-card-label" aria-hidden="true">Rating</span>
                     <TransferValueRating
                       fee={transfer.fee}
                       marketValue={transfer.marketValue}

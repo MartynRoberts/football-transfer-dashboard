@@ -43,7 +43,7 @@ export default function LeagueIdentity({
       {meta?.logo && (
         <Image
           src={meta.logo}
-          alt={league.name}
+          alt={`${league.name} logo`}
           width={width}
           height={width}
           preload={imagePreload}
@@ -57,7 +57,7 @@ export default function LeagueIdentity({
       ) : !link && h1 && country ? (
         <div className="ml-2">
           <h1 className="page-title">{league.name}</h1>
-          <p className="text-gray-500">{league.country ?? "Unknown country"}</p>
+          <p className="text-gray-600">{league.country ?? "Unknown country"}</p>
         </div>
       ) : country ? (
         <div>
@@ -66,7 +66,7 @@ export default function LeagueIdentity({
           ) : (
             <h3 className="font-semibold text-slate-900">{league.name}</h3>
           )}
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             {league.country ?? "Unknown country"}
           </p>
         </div>

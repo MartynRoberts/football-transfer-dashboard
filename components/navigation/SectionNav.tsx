@@ -163,7 +163,16 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
     }, 2000);
 
     setActiveId(id);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const section = document.getElementById(id);
+    if (section) {
+      const destination = section.matches("h1, h2, h3, h4, h5, h6")
+        ? section
+        : section.querySelector<HTMLElement>("h1, h2, h3, h4, h5, h6") ?? section;
+
+      if (!destination.hasAttribute("tabindex")) destination.tabIndex = -1;
+      destination.focus({ preventScroll: true });
+      section.scrollIntoView({ behavior: "smooth" });
+    }
     window.history.replaceState(null, "", `#${id}`);
   }
 

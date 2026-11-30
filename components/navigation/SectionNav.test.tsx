@@ -11,8 +11,11 @@ function renderNav() {
   const result = render(
     <>
       <div id="overview" />
-      <div id="transfers" />
       <SectionNav items={items} />
+      <div id="transfers">
+        <h2>Transfer history</h2>
+        <button type="button">Browse players</button>
+      </div>
     </>,
   );
   Object.defineProperty(document.getElementById("transfers"), "offsetTop", {
@@ -160,6 +163,21 @@ describe("SectionNav", () => {
     expect(screen.getByRole("link", { name: "Transfers" })).toHaveAttribute("aria-current", "location");
     expect(document.getElementById("transfers")?.scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth" });
     expect(window.location.hash).toBe("#transfers");
+  });
+
+  it("moves focus to the destination heading after keyboard activation", async () => {
+    const user = userEvent.setup();
+    renderNav();
+    const link = screen.getByRole("link", { name: "Transfers" });
+    link.focus();
+
+    await user.keyboard("{Enter}");
+
+    const heading = screen.getByRole("heading", { name: "Transfer history" });
+    expect(heading).toHaveFocus();
+    expect(heading).toHaveAttribute("tabindex", "-1");
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Browse players" })).toHaveFocus();
   });
 
   it("shows and operates back to top after scrolling", () => {

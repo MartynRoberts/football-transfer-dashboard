@@ -50,7 +50,7 @@ export default function ClubSummary({
               index < 3 ? "col-span-2" : "col-span-6 min-[560px]:col-span-3"
             }`}
           >
-            <p className="text-sm text-gray-500">{metric.label}</p>
+            <p className="text-sm text-gray-600">{metric.label}</p>
             <p
               className={`font-bold ${
                 index < 3
@@ -61,7 +61,7 @@ export default function ClubSummary({
               {metric.value}
             </p>
             {metric.detail && (
-              <p className="mt-1 text-xs text-slate-500">{metric.detail}</p>
+              <p className="mt-1 text-xs text-slate-600">{metric.detail}</p>
             )}
           </div>
         ))}

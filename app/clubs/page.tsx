@@ -32,7 +32,7 @@ export default async function ClubsPage() {
     },
   });
   return (
-    <main className="app-page">
+    <main id="main-content" tabIndex={-1} className="app-page">
       <h1 className="page-title mb-6">Clubs</h1>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

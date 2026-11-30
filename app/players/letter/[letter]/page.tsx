@@ -95,12 +95,12 @@ export default async function PlayersByLetterPage({
   });
 
   return (
-    <main className="app-page">
+    <main id="main-content" tabIndex={-1} className="app-page">
       <div className="mb-6 flex items-start justify-between gap-4">
         <div>
           <h1 className="page-title">Players: {letter}</h1>
 
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-600">
             {players.length.toLocaleString()}{" "}
             {players.length === 1 ? "player" : "players"}
           </p>
@@ -117,7 +117,7 @@ export default async function PlayersByLetterPage({
       <AlphabetNav activeLetter={letter} />
 
       {players.length === 0 ? (
-        <p className="mt-8 text-slate-500">No players found for {letter}.</p>
+        <p className="mt-8 text-slate-600">No players found for {letter}.</p>
       ) : (
         <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {players.map((player) => (
@@ -135,10 +135,10 @@ export default async function PlayersByLetterPage({
                   <ClubName
                     club={player.currentClub}
                     size={18}
-                    className="mt-1 text-sm text-slate-500"
+                    className="mt-1 text-sm text-slate-600"
                   />
                 ) : (
-                  <p className="text-sm text-slate-500">No current club</p>
+                  <p className="text-sm text-slate-600">No current club</p>
                 )}
               </div>
               <PlayerCardImage

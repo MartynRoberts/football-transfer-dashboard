@@ -64,13 +64,13 @@ export default function MostEfficientClubSpending({
       <div className="mb-4">
         <h2 className="section-title mb-0">Most efficient club spending</h2>
 
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-600">
           {seasons.join(", ")} — transfer fees compared with valuations.
         </p>
       </div>
 
       {clubs.length === 0 ? (
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-600">
           No comparable transfer data available.
         </p>
       ) : (
@@ -87,7 +87,7 @@ export default function MostEfficientClubSpending({
                 className="border-b border-slate-200 p-3 last:border-b-0 sm:p-4"
               >
                 <div className="grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-start gap-2 sm:grid-cols-[2rem_minmax(0,1fr)_auto] sm:gap-3">
-                  <span className="text-sm font-bold text-slate-400">
+                  <span className="text-sm font-bold text-slate-600">
                     {index + 1}
                   </span>
 
@@ -99,7 +99,7 @@ export default function MostEfficientClubSpending({
                       <ClubName club={club} size={24} />
                     </Link>
 
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-600">
                       {club.leagueName ?? "Unknown league"}
                     </p>
                   </div>
@@ -110,7 +110,7 @@ export default function MostEfficientClubSpending({
                       {formatPounds(club.efficiencyScore)}
                     </div>
 
-                    <div className="text-xs text-slate-500">efficiency</div>
+                    <div className="text-xs text-slate-600">efficiency</div>
                   </div>
                 </div>
 
@@ -123,7 +123,7 @@ export default function MostEfficientClubSpending({
                   />
                 </div>
 
-                <div className="ml-8 mt-3 grid grid-cols-1 gap-2 text-xs text-slate-500 sm:ml-11 sm:grid-cols-2 sm:gap-3">
+                <div className="ml-8 mt-3 grid grid-cols-1 gap-2 text-xs text-slate-600 sm:ml-11 sm:grid-cols-2 sm:gap-3">
                   <span>
                     Buying: <BuyingValueComparison value={club.purchaseValue} />
                   </span>

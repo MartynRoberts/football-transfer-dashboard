@@ -24,8 +24,11 @@ describe("TransferHistory", () => {
     expect(within(row).getByText("End of loan")).toBeInTheDocument();
     expect(within(row).getByText("£6.9m")).toBeInTheDocument();
     expect(within(row).getByRole("link", { name: "Djed Spence" })).toHaveAttribute("href", "/players/djed-spence-483348");
-    expect(within(row).getByText("Leeds").closest("td")).toHaveAttribute("data-label", "From");
-    expect(within(row).getByText("Tottenham").closest("td")).toHaveAttribute("data-label", "To");
+    const table = screen.getByRole("table", { name: "Transfer History" });
+    const headers = within(table).getAllByRole("columnheader");
+    const cells = within(row).getAllByRole("cell");
+    expect(cells[headers.indexOf(within(table).getByRole("columnheader", { name: "From" }))]).toHaveTextContent("Leeds");
+    expect(cells[headers.indexOf(within(table).getByRole("columnheader", { name: "To" }))]).toHaveTextContent("Tottenham");
   });
 
   it("handles free agents and an empty history", () => {

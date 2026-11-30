@@ -1,3 +1,4 @@
+import { useId } from "react";
 import Link from "next/link";
 import ClubName, { type ClubNameData } from "@/components/clubs/ClubName";
 import TransferValueRating from "@/components/transfers/TransferValueRating";
@@ -38,49 +39,52 @@ export default function BestValueTransfers({
   transfers: BestValueTransfer[];
   season: string;
 }) {
+  const headingId = useId();
+
   return (
     <section>
       <div className="mb-4">
-        <h2 className="section-title mb-0">
+        <h2 className="section-title mb-0" id={headingId}>
           Best value individual player transfers
         </h2>
 
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-600">
           {season} — biggest difference between valuation and fee paid.
         </p>
       </div>
 
       {transfers.length === 0 ? (
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-600">
           No comparable current-season transfers available.
         </p>
       ) : (
         <div className="mobile-card-table overflow-x-auto">
-          <table className="w-full border">
-            <thead>
-              <tr className="border-b bg-gray-100">
-                <th className="p-3 text-left">#</th>
-                <th className="p-3 text-left">Player</th>
-                <th className="p-3 text-left">From</th>
-                <th className="p-3 text-left">To</th>
-                <th className="p-3 text-left">Fee</th>
-                <th className="p-3 text-left">Valuation</th>
-                <th className="p-3 text-left">Value gained</th>
-                <th className="min-w-44 p-4 text-left">Rating</th>
+          <table className="w-full border" role="table" aria-labelledby={headingId}>
+            <thead role="rowgroup">
+              <tr role="row" className="border-b bg-gray-100">
+                <th role="columnheader" scope="col" className="p-3 text-left">#</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">Player</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">From</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">To</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">Fee</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">Valuation</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">Value gained</th>
+                <th role="columnheader" scope="col" className="min-w-44 p-4 text-left">Rating</th>
               </tr>
             </thead>
 
-            <tbody>
+            <tbody role="rowgroup">
               {transfers.map((transfer, index) => (
-                <tr key={transfer.id} className="border-b">
-                  <td
-                    data-label="Rank"
-                    className="p-3 font-semibold text-slate-400"
-                  >
+                <tr role="row" key={transfer.id} className="border-b">
+                  <td role="cell"
+                    className="p-3 font-semibold text-slate-600"
+>
+                    <span className="table-card-label" aria-hidden="true">Rank</span>
                     {index + 1}
                   </td>
 
-                  <td data-label="Player" className="p-3">
+                  <td role="cell" className="p-3">
+                    <span className="table-card-label" aria-hidden="true">Player</span>
                     <Link
                       href={`/players/${transfer.player.slug}`}
                       className="text-brand font-medium hover:underline"
@@ -89,7 +93,8 @@ export default function BestValueTransfers({
                     </Link>
                   </td>
 
-                  <td data-label="From" className="p-3">
+                  <td role="cell" className="p-3">
+                    <span className="table-card-label" aria-hidden="true">From</span>
                     {transfer.fromClub ? (
                       <Link
                         href={`/clubs/${transfer.fromClub.slug}`}
@@ -102,7 +107,8 @@ export default function BestValueTransfers({
                     )}
                   </td>
 
-                  <td data-label="To" className="p-3">
+                  <td role="cell" className="p-3">
+                    <span className="table-card-label" aria-hidden="true">To</span>
                     {transfer.toClub ? (
                       <Link
                         href={`/clubs/${transfer.toClub.slug}`}
@@ -115,22 +121,25 @@ export default function BestValueTransfers({
                     )}
                   </td>
 
-                  <td data-label="Fee" className="whitespace-nowrap p-3">
+                  <td role="cell" className="whitespace-nowrap p-3">
+                    <span className="table-card-label" aria-hidden="true">Fee</span>
                     {formatFee(transfer.fee)}
                   </td>
 
-                  <td data-label="Valuation" className="whitespace-nowrap p-3">
+                  <td role="cell" className="whitespace-nowrap p-3">
+                    <span className="table-card-label" aria-hidden="true">Valuation</span>
                     {formatPounds(transfer.marketValue)}
                   </td>
 
-                  <td
-                    data-label="Value gained"
+                  <td role="cell"
                     className="whitespace-nowrap p-3 font-semibold text-emerald-700"
-                  >
+>
+                    <span className="table-card-label" aria-hidden="true">Value gained</span>
                     Worth {formatPounds(transfer.valueDifference)} more than paid
                   </td>
 
-                  <td data-label="Rating" className="min-w-44 p-4">
+                  <td role="cell" data-label="Rating" className="min-w-44 p-4">
+                    <span className="table-card-label" aria-hidden="true">Rating</span>
                     <TransferValueRating
                       fee={transfer.fee}
                       marketValue={transfer.marketValue}

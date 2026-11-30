@@ -50,18 +50,18 @@ function SquadTable({
   return (
     <section>
       <h2 className="section-title">{title}</h2>
-      <p className="mb-4 text-sm text-slate-500">{description}</p>
+      <p className="mb-4 text-sm text-slate-600">{description}</p>
       <div className="analytics-frame">
         {squads.map((league, index) => (
           <div
             key={league.id}
             className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-slate-200 p-4 last:border-b-0"
           >
-            <span className="font-semibold text-slate-400">{index + 1}</span>
+            <span className="font-semibold text-slate-600">{index + 1}</span>
             <LeagueIdentity league={league} link />
             <div className="text-right">
               <p className="font-semibold">{value(league)}</p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 {league.clubCount} clubs · {league.playerCount} players
               </p>
             </div>
