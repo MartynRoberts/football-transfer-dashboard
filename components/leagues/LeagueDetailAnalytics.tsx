@@ -144,20 +144,20 @@ function ClubRanking<T extends ClubRow>({
   return (
     <section>
       <h2 className="section-title">{title}</h2>
-      <p className="mb-4 text-sm text-slate-500">{description}</p>
+      <p className="mb-4 text-sm text-slate-600">{description}</p>
       <div className="analytics-frame">
         {clubs.map((club, index) => (
           <div
             key={club.id}
             className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-slate-200 p-4 last:border-b-0"
           >
-            <span className="font-semibold text-slate-400">{index + 1}</span>
+            <span className="font-semibold text-slate-600">{index + 1}</span>
             <Link href={`/clubs/${club.slug}`} className="min-w-0">
               <ClubName club={club} size={24} />
             </Link>
             <div className="text-right">
               <p className="font-semibold">{value(club)}</p>
-              <p className="text-xs text-slate-500">{detail(club)}</p>
+              <p className="text-xs text-slate-600">{detail(club)}</p>
             </div>
           </div>
         ))}

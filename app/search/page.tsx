@@ -31,9 +31,9 @@ export default async function SearchPage({
 
   if (!q) {
     return (
-      <main className="app-page">
+      <main id="main-content" tabIndex={-1} className="app-page">
         <h1 className="page-title">Search</h1>
-        <p className="text-slate-500 mt-2">
+        <p className="text-slate-600 mt-2">
           Search for players, clubs or leagues.
         </p>
       </main>
@@ -91,11 +91,11 @@ export default async function SearchPage({
   ]);
 
   return (
-    <main className="app-page page-stack">
+    <main id="main-content" tabIndex={-1} className="app-page page-stack">
       <div>
         <h1 className="page-title">Search Results</h1>
 
-        <p className="mt-2 text-slate-500">Results for &ldquo;{q}&rdquo;</p>
+        <p className="mt-2 text-slate-600">Results for &ldquo;{q}&rdquo;</p>
       </div>
 
       <section>

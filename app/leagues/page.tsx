@@ -32,7 +32,7 @@ export default async function LeaguesPage() {
   });
 
   return (
-    <main className="app-page page-stack min-w-0 overflow-x-clip">
+    <main id="main-content" tabIndex={-1} className="app-page page-stack min-w-0 overflow-x-clip">
       <div id="leagues" className="section-anchor">
         <h1 className="page-title">Leagues</h1>
       </div>

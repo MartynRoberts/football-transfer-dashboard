@@ -59,7 +59,7 @@ export default function PlayerHeader({
               <p className="text-lg">{player.position ?? "Unknown position"}</p>
               {/*
             {secondaryPositions.map((position) => (
-              <p key={position} className="text-sm text-slate-500">
+              <p key={position} className="text-sm text-slate-600">
                 {position}
               </p>
             ))}
@@ -94,9 +94,9 @@ export default function PlayerHeader({
         <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4">
           {player.dateOfBirth && age !== null && (
             <div className="analytics-panel">
-              <div className="text-sm text-gray-500">Age</div>
+              <div className="text-sm text-gray-600">Age</div>
               <div className="text-xl font-semibold">{age}</div>
-              <div className="mt-1 text-sm text-gray-500">
+              <div className="mt-1 text-sm text-gray-600">
                 Born {player.dateOfBirth.toLocaleDateString("en-GB")}
               </div>
             </div>
@@ -104,7 +104,7 @@ export default function PlayerHeader({
           <PlayerProfileCards player={player} />
 
           <div className="analytics-panel">
-            <div className="text-sm text-gray-500">Joined Club</div>
+            <div className="text-sm text-gray-600">Joined Club</div>
             <div className="text-xl font-semibold">
               {player.joinedOn
                 ? player.joinedOn.toLocaleDateString("en-GB")
@@ -112,14 +112,14 @@ export default function PlayerHeader({
             </div>
           </div>
           <div className="analytics-panel">
-            <div className="text-sm text-gray-500">Contract Until</div>
+            <div className="text-sm text-gray-600">Contract Until</div>
             <div className="text-xl font-semibold">
               {player.contract
                 ? player.contract.toLocaleDateString("en-GB")
                 : "-"}
             </div>
             {player.contract && (
-              <div className="mt-1 text-sm text-gray-500">
+              <div className="mt-1 text-sm text-gray-600">
                 {formatContractTimeRemaining(player.contract)}
               </div>
             )}

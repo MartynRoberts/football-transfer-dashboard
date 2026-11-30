@@ -14,7 +14,7 @@ export function InjuryProneSquadExtremes({
   return (
     <section>
       <h2 className="section-title">Most and least injury-prone squads</h2>
-      <p className="mb-4 text-sm text-slate-500">
+      <p className="mb-4 text-sm text-slate-600">
         Top-three comparison for {season}, based on reported games missed
       </p>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -57,12 +57,12 @@ function ExtremeList({
             key={club.id}
             className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 py-3 first:pt-0 last:pb-0"
           >
-            <span className="font-semibold text-slate-400">{index + 1}</span>
+            <span className="font-semibold text-slate-600">{index + 1}</span>
             <div className="min-w-0">
               <Link href={`/clubs/${club.slug}`}>
                 <ClubName club={club} size={24} />
               </Link>
-              <p className="ml-8 text-xs text-slate-500">{club.leagueName}</p>
+              <p className="ml-8 text-xs text-slate-600">{club.leagueName}</p>
             </div>
             <InjuryTotals club={club} />
           </div>
@@ -76,7 +76,7 @@ function InjuryTotals({ club }: { club: ClubInjuryRow }) {
   return (
     <div className="text-right">
       <p className="font-semibold">{club.gamesMissed} games</p>
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-slate-600">
         {club.daysInjured} days · {club.playersAffected} players
       </p>
     </div>

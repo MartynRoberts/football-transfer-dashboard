@@ -3,7 +3,7 @@
 @import "shadcn/tailwind.css";
 
 @theme {
-  --color-brand: #0b7bb3;
+  --color-brand: #086c9f;
   --color-brand-deep: #075985;
   --color-brand-soft: color-mix(in srgb, var(--color-brand) 10%, white);
   --radius-control: 0.5rem;
@@ -28,7 +28,9 @@ a:hover {
   cursor: pointer;
 }
 
-:where(a, button, input, select):focus-visible {
+:where(a, button, input, select):focus-visible,
+.section-anchor[tabindex="-1"]:focus-visible,
+.section-anchor :is(h1, h2, h3, h4, h5, h6)[tabindex="-1"]:focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: 3px;
 }
@@ -200,7 +202,7 @@ header nav a:hover {
 
 /* Data tables share one surface and interaction language across the app. */
 .mobile-card-table {
-  overflow: hidden auto;
+  overflow-x: auto;
   border: 1px solid #dbe3ec;
   border-radius: var(--radius-surface);
   background: white;
@@ -250,6 +252,28 @@ header nav a:hover {
 
 .mobile-scroll-hint {
   display: none;
+}
+
+.table-card-label {
+  display: none;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 60;
+  inset: 0.5rem auto auto 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: white;
+  color: #0f172a;
+  transform: translateY(calc(-100% - 0.5rem));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+#main-content {
+  scroll-margin-top: 4rem;
 }
 
 .section-anchor {
@@ -467,7 +491,12 @@ header nav a:hover {
   }
 
   .mobile-card-table thead {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .mobile-card-table tbody {
@@ -529,9 +558,9 @@ header nav a:hover {
     border-bottom: 0;
   }
 
-  .mobile-card-table td::before {
-    content: attr(data-label);
-    color: var(--muted-foreground);
+  .table-card-label {
+    display: block;
+    color: #475569;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.025em;
@@ -576,9 +605,17 @@ header nav a:hover {
     border: 0;
   }
 
-  .mobile-card-table colgroup,
-  .mobile-card-table thead {
+  .mobile-card-table colgroup {
     display: none;
+  }
+
+  .mobile-card-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .mobile-card-table tbody {
@@ -616,9 +653,9 @@ header nav a:hover {
     border-bottom: 0;
   }
 
-  .mobile-card-table td::before {
-    content: attr(data-label);
-    color: var(--muted-foreground);
+  .table-card-label {
+    display: block;
+    color: #475569;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.025em;

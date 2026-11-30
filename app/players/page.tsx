@@ -12,7 +12,7 @@ export const metadata = createPageMetadata({
 
 export default function PlayersPage() {
   return (
-    <main className="app-page">
+    <main id="main-content" tabIndex={-1} className="app-page">
       <h1 className="page-title mb-2">Players</h1>
 
       <p className="mb-6 text-slate-600">Browse players by surname.</p>

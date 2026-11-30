@@ -36,7 +36,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-6 text-sm font-medium">
           <Link href="/" className="white hover:text-white hover:underline">
             Home
           </Link>

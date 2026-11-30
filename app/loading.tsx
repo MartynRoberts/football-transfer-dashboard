@@ -1,6 +1,6 @@
 export default function Loading() {
   return (
-    <main
+    <main id="main-content" tabIndex={-1}
       className="app-page page-stack"
       aria-busy="true"
       aria-label="Loading page"

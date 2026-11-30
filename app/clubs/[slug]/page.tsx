@@ -243,7 +243,7 @@ export default async function ClubPage({ params }: ClubPageProps) {
   );
 
   return (
-    <main className="app-page page-stack">
+    <main id="main-content" tabIndex={-1} className="app-page page-stack">
       <ClubSummary
         club={club}
         metrics={summaryMetrics}

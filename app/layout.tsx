@@ -50,6 +50,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <Navbar />
 
         <div className="min-h-screen">{children}</div>

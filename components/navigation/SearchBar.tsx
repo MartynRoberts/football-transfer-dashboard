@@ -33,8 +33,10 @@ export default function SearchBar({ mobile = false }: SearchBarProps) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResponse | null>(null);
   const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const inputId = useId();
   const listboxId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
   const placeholder = mobile ? "Search" : "Search players, clubs and leagues";
@@ -56,6 +58,34 @@ export default function SearchBar({ mobile = false }: SearchBarProps) {
     ];
   }, [results]);
 
+  const expanded = open && options.length > 0;
+  const activeOption = expanded ? options[activeIndex] : undefined;
+  const status = !open
+    ? ""
+    : loading
+      ? "Searching…"
+      : failed
+        ? "Suggestions unavailable"
+        : options.length === 0
+          ? "No results found"
+          : options.length +
+            (options.length === 1
+              ? " suggestion available"
+              : " suggestions available");
+
+  function closeSuggestions() {
+    setOpen(false);
+    setActiveIndex(-1);
+  }
+
+  useEffect(() => {
+    if (activeOption) {
+      document
+        .getElementById(listboxId + "-" + activeIndex)
+        ?.scrollIntoView?.({ block: "nearest" });
+    }
+  }, [activeIndex, activeOption, listboxId]);
+
   useEffect(() => {
     const trimmedQuery = query.trim();
     if (trimmedQuery.length < 2) {
@@ -64,8 +94,6 @@ export default function SearchBar({ mobile = false }: SearchBarProps) {
 
     const controller = new AbortController();
     const timeout = window.setTimeout(async () => {
-      setLoading(true);
-      setOpen(true);
       try {
         const response = await fetch(
           `/api/search?q=${encodeURIComponent(trimmedQuery)}`,
@@ -74,11 +102,10 @@ export default function SearchBar({ mobile = false }: SearchBarProps) {
           },
         );
         if (!response.ok) throw new Error("Search failed");
-        setResults((await response.json()) as SearchResponse);
-        setActiveIndex(-1);
+        const nextResults = (await response.json()) as SearchResponse;
+        if (!controller.signal.aborted) setResults(nextResults);
       } catch {
-        if (!controller.signal.aborted)
-          setResults({ players: [], clubs: [], leagues: [] });
+        if (!controller.signal.aborted) setFailed(true);
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
@@ -92,7 +119,8 @@ export default function SearchBar({ mobile = false }: SearchBarProps) {
 
   useEffect(() => {
     const closeOnOutsideClick = (event: MouseEvent) => {
-      if (!containerRef.current?.contains(event.target as Node)) setOpen(false);
+      if (!containerRef.current?.contains(event.target as Node))
+        closeSuggestions();
     };
     document.addEventListener("mousedown", closeOnOutsideClick);
     return () => document.removeEventListener("mousedown", closeOnOutsideClick);
@@ -104,6 +132,11 @@ export default function SearchBar({ mobile = false }: SearchBarProps) {
   return (
     <div
       ref={containerRef}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget))
+          closeSuggestions();
+        if (event.target.id === inputId) setActiveIndex(-1);
+      }}
       className={`relative ${mobile ? "w-full" : "hidden min-w-[300px] lg:block"}`}
     >
       <form action="/search" role="search" className="relative">
@@ -111,82 +144,90 @@ export default function SearchBar({ mobile = false }: SearchBarProps) {
           aria-hidden="true"
           className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-300"
         />
+        <label htmlFor={inputId} className="sr-only">
+          Search players, clubs and leagues
+        </label>
         <input
+          id={inputId}
           type="search"
           name="q"
           value={query}
           onChange={(event) => {
             const nextQuery = event.target.value;
             setQuery(nextQuery);
-            if (nextQuery.trim().length < 2) {
-              setResults(null);
-              setLoading(false);
-              setOpen(false);
-              setActiveIndex(-1);
-            }
+            const canSuggest = nextQuery.trim().length >= 2;
+            setResults(null);
+            setFailed(false);
+            setLoading(canSuggest);
+            setOpen(canSuggest);
+            setActiveIndex(-1);
           }}
           onFocus={() => query.trim().length >= 2 && setOpen(true)}
           onKeyDown={(event) => {
-            if (event.key === "Escape") {
-              setOpen(false);
-              setActiveIndex(-1);
-            } else if (event.key === "ArrowDown" && options.length > 0) {
+            if (event.key === "Escape" && open) {
+              event.preventDefault();
+              closeSuggestions();
+            } else if (
+              (event.key === "ArrowDown" || event.key === "ArrowUp") &&
+              options.length > 0
+            ) {
               event.preventDefault();
               setOpen(true);
-              setActiveIndex((index) => (index + 1) % options.length);
-            } else if (event.key === "ArrowUp" && options.length > 0) {
-              event.preventDefault();
               setActiveIndex((index) =>
-                index <= 0 ? options.length - 1 : index - 1,
+                event.key === "ArrowDown"
+                  ? (index + 1) % options.length
+                  : (index <= 0 ? options.length : index) - 1,
               );
-            } else if (event.key === "Enter" && activeIndex >= 0) {
+            } else if (event.key === "Enter" && activeOption) {
               event.preventDefault();
-              window.location.assign(resultHref(options[activeIndex]));
+              window.location.assign(resultHref(activeOption));
             }
           }}
           placeholder={placeholder}
           role="combobox"
           aria-autocomplete="list"
-          aria-controls={listboxId}
-          aria-expanded={open}
+          aria-controls={expanded ? listboxId : undefined}
+          aria-expanded={expanded}
           aria-activedescendant={
-            activeIndex >= 0 ? `${listboxId}-${activeIndex}` : undefined
+            activeOption ? `${listboxId}-${activeIndex}` : undefined
           }
           autoComplete="off"
           className="search-bar-input w-full rounded-lg border border-white bg-slate-900 py-2 pl-10 pr-3 text-sm text-white placeholder:text-slate-300 outline-none focus:border-brand"
         />
       </form>
 
+      <p role="status" className="sr-only">
+        {status}
+      </p>
       {open && (
         <div className="absolute right-0 z-50 mt-2 max-h-96 w-full min-w-64 overflow-y-auto rounded-lg border border-slate-200 bg-white py-2 text-slate-900 shadow-xl">
-          <div id={listboxId} role="listbox" aria-label="Search suggestions">
-            {loading ? (
-              <p className="px-3 py-2 text-sm text-slate-500">Searching…</p>
-            ) : options.length === 0 ? (
-              <p className="px-3 py-2 text-sm text-slate-500">
-                No results found
-              </p>
-            ) : (
-              options.map((result, index) => (
+          {expanded ? (
+            <div id={listboxId} role="listbox" aria-label="Search suggestions">
+              {options.map((result, index) => (
                 <Link
                   key={`${result.type}-${result.id}`}
                   id={`${listboxId}-${index}`}
                   href={resultHref(result)}
                   role="option"
                   aria-selected={activeIndex === index}
-                  onMouseEnter={() => setActiveIndex(index)}
-                  onClick={() => setOpen(false)}
+                  tabIndex={-1}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={closeSuggestions}
                   className={`block px-3 py-2 no-underline ${activeIndex === index ? "bg-sky-50" : "hover:bg-slate-50"}`}
                 >
                   <SearchResultCard result={result} compact />
                 </Link>
-              ))
-            )}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <p aria-hidden="true" className="px-3 py-2 text-sm text-slate-600">
+              {status}
+            </p>
+          )}
           <Link
             href={`/search?q=${encodeURIComponent(query.trim())}`}
             className="mt-1 block border-t border-slate-200 px-3 pt-2 text-sm font-medium text-brand"
-            onClick={() => setOpen(false)}
+            onClick={closeSuggestions}
           >
             View all results
           </Link>

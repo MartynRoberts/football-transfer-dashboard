@@ -25,7 +25,7 @@ export default function SquadMembers({ players }: { players: SquadPlayer[] }) {
               <p className="font-semibold break-words leading-5">
                 <span>#{player.shirtNumber ?? "—"}</span> {player.name}
               </p>
-              <p className="text-sm text-gray-500 mt-2">
+              <p className="text-sm text-gray-600 mt-2">
                 {player.position ?? "Unknown"}
               </p>
             </div>

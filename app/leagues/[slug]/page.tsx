@@ -65,7 +65,7 @@ export default async function LeaguePage({ params }: LeaguePageProps) {
   }
 
   return (
-    <main className="app-page page-stack min-w-0 overflow-x-clip">
+    <main id="main-content" tabIndex={-1} className="app-page page-stack min-w-0 overflow-x-clip">
       {/* Header */}
       <section id="overview" className="section-anchor">
         <LeagueIdentity league={league} h1 country imagePreload />

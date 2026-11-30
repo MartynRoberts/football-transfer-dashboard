@@ -55,7 +55,7 @@ export default function ClubIdentity({
         )}
 
         {showLeague && club.league && (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             {linkLeague ? (
               <Link
                 href={`/leagues/${club.league.slug}`}

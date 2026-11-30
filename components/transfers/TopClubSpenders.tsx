@@ -26,13 +26,13 @@ export default function TopClubSpenders({
       <div className="mb-4">
         <h2 className="section-title mb-0">Top 10 biggest spenders</h2>
 
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-600">
           {season} season, based on known transfer fees.
         </p>
       </div>
 
       {clubs.length === 0 ? (
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-600">
           No current-season spending data available.
         </p>
       ) : (
@@ -45,7 +45,7 @@ export default function TopClubSpenders({
                 key={club.id}
                 className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-2 border-b border-slate-200 p-3 last:border-b-0 sm:grid-cols-[2rem_minmax(0,1fr)_auto] sm:gap-3 sm:p-4"
               >
-                <span className="text-sm font-bold text-slate-400">
+                <span className="text-sm font-bold text-slate-600">
                   {index + 1}
                 </span>
 
@@ -63,7 +63,7 @@ export default function TopClubSpenders({
                     </span>
                   </div>
 
-                  <div className="mt-1 flex justify-between gap-3 text-xs text-slate-500">
+                  <div className="mt-1 flex justify-between gap-3 text-xs text-slate-600">
                     <span className="truncate">
                       {club.leagueName ?? "Unknown league"}
                     </span>

@@ -15,6 +15,21 @@ describe("MobileMenu", () => {
     expect(screen.queryByRole("link", { name: "Leagues" })).not.toBeInTheDocument();
   });
 
+  it("closes with Escape and returns focus to the toggle", async () => {
+    const user = userEvent.setup();
+    render(<MobileMenu />);
+    const toggle = screen.getByRole("button", { name: "Toggle menu" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await user.tab();
+    await user.keyboard("{Enter}");
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await user.tab();
+    expect(screen.getByRole("link", { name: "Home" })).toHaveFocus();
+    await user.keyboard("{Escape}");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveFocus();
+  });
+
   it("has no basic accessibility violations when open", async () => {
     const user = userEvent.setup();
     const { container } = render(<MobileMenu />);

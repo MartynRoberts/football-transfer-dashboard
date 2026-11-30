@@ -41,6 +41,25 @@ describe("SearchBar", () => {
     expect(screen.getByRole("link", { name: "View all results" })).toHaveAttribute("href", "/search?q=kan");
   });
 
+  it("clears the active option after dismissing suggestions", async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    render(<SearchBar />);
+    const input = screen.getByRole("combobox", { name: "Search players, clubs and leagues" });
+    await user.type(input, "kan");
+    await act(async () => jest.advanceTimersByTime(250));
+
+    await user.keyboard("{ArrowDown}");
+    const option = screen.getByRole("option", { name: /Harry Kane/ });
+    expect(input).toHaveFocus();
+    expect(input).toHaveAttribute("aria-activedescendant", option.id);
+    expect(option).toHaveAttribute("tabindex", "-1");
+
+    await user.click(document.body);
+    expect(input).toHaveAttribute("aria-expanded", "false");
+    expect(input).not.toHaveAttribute("aria-activedescendant");
+    expect(input).not.toHaveAttribute("aria-controls");
+  });
+
   it("does not request results for a one-character query", async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     render(<SearchBar />);

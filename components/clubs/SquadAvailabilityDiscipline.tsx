@@ -74,7 +74,7 @@ function BenchmarkTrack({
 
   return (
     <div className="mt-5">
-      <div className="flex justify-between gap-4 text-xs text-slate-500">
+      <div className="flex justify-between gap-4 text-xs text-slate-600">
         <span>{benchmark.favourableLabel}</span>
         <span className="text-right">{benchmark.unfavourableLabel}</span>
       </div>
@@ -110,12 +110,12 @@ function StatCard({
 }) {
   return (
     <article className="analytics-panel">
-      <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+      <p className="text-sm font-semibold uppercase tracking-wide text-slate-600">
         {data.title}
       </p>
 
       <div className="mt-4">
-        <p className="text-sm text-slate-500">{data.headlineLabel}</p>
+        <p className="text-sm text-slate-600">{data.headlineLabel}</p>
         <p className="mt-1 text-3xl font-bold text-slate-950">
           {data.headlineValue}
         </p>
@@ -132,7 +132,7 @@ function StatCard({
             <dt className="text-sm text-slate-600">{row.label}</dt>
             <dd className="font-semibold text-slate-950">{row.value}</dd>
             {row.comparison && (
-              <dd className="col-span-2 text-xs text-slate-500">
+              <dd className="col-span-2 text-xs text-slate-600">
                 {row.comparison}
               </dd>
             )}
@@ -140,7 +140,7 @@ function StatCard({
         ))}
       </dl>
 
-      {data.note && <p className="mt-5 text-xs text-slate-500">{data.note}</p>}
+      {data.note && <p className="mt-5 text-xs text-slate-600">{data.note}</p>}
     </article>
   );
 }
@@ -161,7 +161,7 @@ export default function SquadAvailabilityDiscipline({
           >
             Squad availability &amp; discipline
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-600">
             {season} · {leagueName} · League matches only
           </p>
         </div>

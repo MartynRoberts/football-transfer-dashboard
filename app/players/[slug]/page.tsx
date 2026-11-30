@@ -75,7 +75,7 @@ export default async function PlayerPage({ params }: PlayerPageProps) {
   );
 
   return (
-    <main className="app-page page-stack min-w-0 overflow-x-clip">
+    <main id="main-content" tabIndex={-1} className="app-page page-stack min-w-0 overflow-x-clip">
       <PlayerHeader
         player={player}
         secondaryPositions={data.secondaryPositions}

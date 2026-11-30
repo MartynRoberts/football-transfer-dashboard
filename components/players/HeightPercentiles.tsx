@@ -22,11 +22,7 @@ function HeightPercentile({
       <div className="mb-2 flex min-w-0 items-center gap-2 sm:gap-3">
         <div
           className="relative h-2 flex-1 rounded-full bg-slate-200"
-          role="progressbar"
-          aria-label={`Height: ${ordinal(boundedValue)} percentile`}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={boundedValue}
+          aria-hidden="true"
         >
           <div
             className="bg-brand h-full rounded-full"
@@ -44,7 +40,7 @@ function HeightPercentile({
         </span>
       </div>
 
-      <p className="text-sm text-slate-500">{comparisonText}</p>
+      <p className="text-sm text-slate-600">{comparisonText}</p>
     </div>
   );
 }
@@ -64,7 +60,7 @@ export default function HeightPercentiles({
 
   return (
     <section className="analytics-panel">
-      <h2 className="text-sm text-gray-500">Height</h2>
+      <h2 className="text-sm text-gray-600">Height</h2>
       <div className="mt-1 text-xl font-semibold">{player.height}cm</div>
 
       <div className="grid gap-5 mt-4">

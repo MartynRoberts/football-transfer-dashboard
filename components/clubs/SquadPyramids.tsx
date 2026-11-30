@@ -125,11 +125,11 @@ function PyramidChart({
       <div className="mb-5">
         <h2 className="section-title mb-0">{title}</h2>
 
-        <p className="mt-1 text-sm text-slate-500">{description}</p>
+        <p className="mt-1 text-sm text-slate-600">{description}</p>
       </div>
 
       {rows.length === 0 ? (
-        <p className="text-sm text-slate-500">{emptyMessage}</p>
+        <p className="text-sm text-slate-600">{emptyMessage}</p>
       ) : (
         <div className="space-y-4">
           {rows.map((row) => {

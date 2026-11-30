@@ -18,7 +18,7 @@ export default function MarketValuePercentile({
           <div className="font-medium">{label}</div>
 
           {description && (
-            <div className="text-sm text-slate-500">{description}</div>
+            <div className="text-sm text-slate-600">{description}</div>
           )}
         </div>
 
@@ -29,11 +29,7 @@ export default function MarketValuePercentile({
 
       <div
         className="h-2.5 overflow-hidden rounded-full bg-slate-200"
-        role="progressbar"
-        aria-label={`${label} market value percentile`}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={percentage}
+        aria-hidden="true"
       >
         <div
           className="bg-brand h-full rounded-full transition-[width]"

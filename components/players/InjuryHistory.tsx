@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { ReactNode } from "react";
 
 import type { PlayerWithPageRelations } from "@/lib/players/types";
@@ -10,9 +11,11 @@ export default function InjuryHistory({
   injuries: PlayerWithPageRelations["injuries"];
   metric: PlayerWithPageRelations["metric"];
 }) {
+  const headingId = useId();
+
   return (
     <section>
-      <h2 className="section-title">Injury History</h2>
+      <h2 className="section-title" id={headingId}>Injury History</h2>
 
       {metric && (
         <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -64,50 +67,56 @@ export default function InjuryHistory({
       )}
 
       {injuries.length === 0 ? (
-        <p className="text-slate-500">No injury records available.</p>
+        <p className="text-slate-600">No injury records available.</p>
       ) : (
         <div className="mobile-card-table overflow-x-auto">
-          <table className="w-full border">
-            <thead>
-              <tr className="border-b bg-slate-50">
-                <th className="p-3 text-left">Injury</th>
+          <table className="w-full border" role="table" aria-labelledby={headingId}>
+            <thead role="rowgroup">
+              <tr role="row" className="border-b bg-slate-50">
+                <th role="columnheader" scope="col" className="p-3 text-left">Injury</th>
 
-                <th className="p-3 text-left">Season</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">Season</th>
 
-                <th className="p-3 text-left">Start date</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">Start date</th>
 
-                <th className="p-3 text-left">Return date</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">Return date</th>
 
-                <th className="p-3 text-left">Days injured</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">Days injured</th>
 
-                <th className="p-3 text-left">Games missed</th>
+                <th role="columnheader" scope="col" className="p-3 text-left">Games missed</th>
               </tr>
             </thead>
 
-            <tbody>
+            <tbody role="rowgroup">
               {injuries.map((injury) => (
-                <tr key={injury.id} className="border-b">
-                  <td data-label="Injury" className="p-3 font-medium">
+                <tr role="row" key={injury.id} className="border-b">
+                  <td role="cell" className="p-3 font-medium">
+                    <span className="table-card-label" aria-hidden="true">Injury</span>
                     {injury.description}
                   </td>
 
-                  <td data-label="Season" className="p-3">
+                  <td role="cell" className="p-3">
+                    <span className="table-card-label" aria-hidden="true">Season</span>
                     {injury.season ?? "-"}
                   </td>
 
-                  <td data-label="Start date" className="p-3">
+                  <td role="cell" className="p-3">
+                    <span className="table-card-label" aria-hidden="true">Start date</span>
                     {injury.startDate.toLocaleDateString("en-GB")}
                   </td>
 
-                  <td data-label="Return date" className="p-3">
+                  <td role="cell" className="p-3">
+                    <span className="table-card-label" aria-hidden="true">Return date</span>
                     {injury.expectedReturn?.toLocaleDateString("en-GB") ?? "-"}
                   </td>
 
-                  <td data-label="Days injured" className="p-3">
+                  <td role="cell" className="p-3">
+                    <span className="table-card-label" aria-hidden="true">Days injured</span>
                     {injury.days?.toLocaleString() ?? "-"}
                   </td>
 
-                  <td data-label="Games missed" className="p-3">
+                  <td role="cell" className="p-3">
+                    <span className="table-card-label" aria-hidden="true">Games missed</span>
                     {injury.gamesMissed?.toLocaleString() ?? "-"}
                   </td>
                 </tr>
@@ -131,11 +140,11 @@ function InjuryInsightCard({
 }) {
   return (
     <div className="analytics-panel">
-      <div className="text-sm text-slate-500">{label}</div>
+      <div className="text-sm text-slate-600">{label}</div>
 
       <div className="mt-1 text-2xl font-semibold">{value}</div>
 
-      {detail && <div className="mt-1 text-sm text-slate-500">{detail}</div>}
+      {detail && <div className="mt-1 text-sm text-slate-600">{detail}</div>}
     </div>
   );
 }

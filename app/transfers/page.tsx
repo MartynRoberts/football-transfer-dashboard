@@ -9,7 +9,7 @@ export const metadata = createPageMetadata({
 
 export default function TransfersPage() {
   return (
-    <main className="app-page">
+    <main id="main-content" tabIndex={-1} className="app-page">
       <h1 className="page-title">Transfers</h1>
     </main>
   );

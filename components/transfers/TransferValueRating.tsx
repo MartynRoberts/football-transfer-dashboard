@@ -28,7 +28,7 @@ const ratingClasses: Record<Rating, string> = {
   "Fair value": "bg-slate-100 text-slate-700",
   "Poor value": "bg-amber-100 text-amber-800",
   "Very poor value": "bg-red-100 text-red-800",
-  Unrated: "bg-slate-100 text-slate-500",
+  Unrated: "bg-slate-100 text-slate-600",
 };
 
 function assessBuyerValue(fee: number, marketValue: number): Assessment {
@@ -186,7 +186,7 @@ export default function TransferValueRating({
       </span>
 
       {assessment.detail && (
-        <div className="mt-2 text-xs leading-relaxed text-slate-500">
+        <div className="mt-2 text-xs leading-relaxed text-slate-600">
           {assessment.detail}
         </div>
       )}

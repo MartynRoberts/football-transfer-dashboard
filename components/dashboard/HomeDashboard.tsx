@@ -13,7 +13,7 @@ type HomeDashboardData = Awaited<ReturnType<typeof getHomePageData>>;
 
 export default function HomeDashboard({ data }: { data: HomeDashboardData }) {
   return (
-    <main className="home app-page page-stack">
+    <main id="main-content" tabIndex={-1} className="home app-page page-stack">
       <section
         id="overview"
         className="section-anchor relative left-1/2 w-screen -translate-x-1/2 overflow-hidden bg-[url('/hero.jpg')] bg-cover bg-bottom text-white"

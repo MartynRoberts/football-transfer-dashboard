@@ -1,8 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import LeagueTransferRankings from "./LeagueTransferRankings";
 
 describe("LeagueTransferRankings", () => {
-  it("provides labelled fields for mobile card layouts", () => {
+  it("exposes named tables with native column headers", () => {
     const league = {
       id: "1",
       name: "Premier League",
@@ -17,8 +17,9 @@ describe("LeagueTransferRankings", () => {
     render(<LeagueTransferRankings finances={[league]} seasons={["26/27"]} />);
     const leagueCells = screen.getAllByRole("cell", { name: /Premier League/ });
     expect(leagueCells).toHaveLength(2);
-    expect(leagueCells[0]).toHaveAttribute("data-label", "League");
-    expect(screen.getAllByText("£43")[0].closest("td")).toHaveAttribute("data-label", "Income");
-    expect(screen.getByText("£21").closest("td")).toHaveAttribute("data-label", "Efficiency");
+    const spending = screen.getByRole("table", { name: "Biggest spenders by league" });
+    const efficiency = screen.getByRole("table", { name: "Most efficient spenders by league" });
+    expect(within(spending).getByRole("columnheader", { name: "Income" })).toHaveAttribute("scope", "col");
+    expect(within(efficiency).getByRole("columnheader", { name: "Efficiency" })).toHaveAttribute("scope", "col");
   });
 });

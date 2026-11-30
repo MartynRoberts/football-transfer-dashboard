@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { SeasonPerformance } from "@/lib/players/types";
 
 export default function PlayerDiscipline({
@@ -5,50 +6,58 @@ export default function PlayerDiscipline({
 }: {
   seasons: SeasonPerformance[];
 }) {
+  const headingId = useId();
+
   if (seasons.length === 0) {
     return (
       <section>
-        <h2 className="section-title">Discipline</h2>
-        <p className="text-slate-500">No disciplinary statistics available.</p>
+        <h2 className="section-title" id={headingId}>Discipline</h2>
+        <p className="text-slate-600">No disciplinary statistics available.</p>
       </section>
     );
   }
 
   return (
     <section>
-      <h2 className="section-title">Discipline</h2>
+      <h2 className="section-title" id={headingId}>Discipline</h2>
 
       <div className="mobile-card-table overflow-x-auto">
-        <table className="w-full border">
-          <thead>
-            <tr className="border-b bg-slate-50">
-              <th className="p-3 text-left">Season</th>
-              <th className="p-3 text-left">Appearances</th>
-              <th className="p-3 text-left">Yellow cards</th>
-              <th className="p-3 text-left">Red cards</th>
-              <th className="p-3 text-left">Cards / appearance</th>
-              <th className="p-3 text-left">Cards / 90</th>
+        <table className="w-full border" role="table" aria-labelledby={headingId}>
+          <thead role="rowgroup">
+            <tr role="row" className="border-b bg-slate-50">
+              <th role="columnheader" scope="col" className="p-3 text-left">Season</th>
+              <th role="columnheader" scope="col" className="p-3 text-left">Appearances</th>
+              <th role="columnheader" scope="col" className="p-3 text-left">Yellow cards</th>
+              <th role="columnheader" scope="col" className="p-3 text-left">Red cards</th>
+              <th role="columnheader" scope="col" className="p-3 text-left">Cards / appearance</th>
+              <th role="columnheader" scope="col" className="p-3 text-left">Cards / 90</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {seasons.map((season) => (
-              <tr key={season.season} className="border-b">
-                <td data-label="Season" className="p-3 font-medium">
+              <tr role="row" key={season.season} className="border-b">
+                <td role="cell" className="p-3 font-medium">
+                  <span className="table-card-label" aria-hidden="true">Season</span>
                   {season.season}
                 </td>
-                <td data-label="Appearances" className="p-3">
+                <td role="cell" className="p-3">
+                  <span className="table-card-label" aria-hidden="true">Appearances</span>
                   {season.appearances}
                 </td>
-                <td data-label="Yellow cards" className="p-3">
+                <td role="cell" className="p-3">
+                  <span className="table-card-label" aria-hidden="true">Yellow cards</span>
                   {season.yellowCards}
                 </td>
-                <td data-label="Red cards" className="p-3">
+                <td role="cell" className="p-3">
+                  <span className="table-card-label" aria-hidden="true">Red cards</span>
                   {season.redCards}
                 </td>
-                <td data-label="Cards / appearance" className="p-3">
+                <td role="cell" className="p-3">
+                  <span className="table-card-label" aria-hidden="true">Cards / appearance</span>
                   {season.cardsPerAppearance?.toFixed(2) ?? "-"}
                 </td>
-                <td data-label="Cards / 90" className="p-3">
+                <td role="cell" className="p-3">
+                  <span className="table-card-label" aria-hidden="true">Cards / 90</span>
                   {season.cardsPer90}
                 </td>
               </tr>
