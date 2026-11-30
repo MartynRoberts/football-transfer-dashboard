@@ -1,3 +1,4 @@
+export const PLAYER_LIST_ID = "player-list";
 export const PLAYER_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 export function formatSurnameFirst(name: string): string {

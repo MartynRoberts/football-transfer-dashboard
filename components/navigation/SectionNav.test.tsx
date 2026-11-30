@@ -10,7 +10,7 @@ const items = [
 function renderNav() {
   const result = render(
     <>
-      <div id="overview" />
+      <div id="overview"><h1>Dashboard overview</h1></div>
       <SectionNav items={items} />
       <div id="transfers">
         <h2>Transfer history</h2>
@@ -200,11 +200,30 @@ describe("SectionNav", () => {
     expect(screen.getByRole("button", { name: "Browse players" })).toHaveFocus();
   });
 
-  it("shows and operates back to top after scrolling", () => {
+  it("waits for a streamed section before moving focus", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<SectionNav items={items} />);
+    const link = screen.getByRole("link", { name: "Transfers" });
+    link.focus();
+    await user.keyboard("{Enter}");
+    expect(link).toHaveFocus();
+
+    rerender(<><SectionNav items={items} /><section id="transfers"><h2>Transfer history</h2></section></>);
+    await act(async () => {});
+    expect(screen.getByRole("heading", { name: "Transfer history" })).toHaveFocus();
+  });
+
+  it("moves focus to the overview when returning to the top", async () => {
+    const user = userEvent.setup();
     renderNav();
+    window.history.replaceState(null, "", "/?season=2026#transfers");
     Object.defineProperty(window, "scrollY", { configurable: true, value: 800 });
     act(() => fireEvent.scroll(window));
-    fireEvent.click(screen.getByRole("button", { name: "Back to top" }));
-    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+    screen.getByRole("button", { name: "Back to top" }).focus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("heading", { name: "Dashboard overview" })).toHaveFocus();
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "auto" });
+    expect(window.location.hash).toBe("");
+    expect(window.location.search).toBe("?season=2026");
   });
 });
