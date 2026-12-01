@@ -1,7 +1,12 @@
-import { act, render, screen } from "@testing-library/react";
+/** @jest-environment jest-fixed-jsdom */
+
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "jest-axe";
+import { installSearchApiMocks } from "@/test/search-api-mocks";
 import MobileMenu from "./MobileMenu";
+
+installSearchApiMocks();
 
 describe("MobileMenu", () => {
   it("opens, exposes navigation, and closes after choosing a link", async () => {
@@ -40,39 +45,21 @@ describe("MobileMenu", () => {
   it.each(["suggestion", "all results"])(
     "closes when opening a search %s",
     async (destination) => {
-      jest.useFakeTimers();
-      const originalFetch = global.fetch;
-      global.fetch = jest.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({
-          players: [],
-          clubs: [
-            { id: "11", name: "Arsenal", slug: "arsenal-fc-11", logoUrl: null },
-          ],
-          leagues: [],
-        }),
-      } as Response);
-
-      try {
-        const user = userEvent.setup({
-          advanceTimers: jest.advanceTimersByTime,
-        });
-        render(<MobileMenu />);
-        const toggle = screen.getByRole("button", { name: "Toggle menu" });
-        await user.click(toggle);
-        await user.type(screen.getByRole("combobox"), "Arsenal");
-        await act(async () => jest.advanceTimersByTime(250));
-        const result =
-          destination === "suggestion"
-            ? screen.getByRole("option", { name: /Arsenal/ })
-            : screen.getByRole("link", { name: "View all results" });
-        await user.click(result);
-        expect(toggle).toHaveAttribute("aria-expanded", "false");
-        expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
-      } finally {
-        global.fetch = originalFetch;
-        jest.useRealTimers();
-      }
+      const user = userEvent.setup();
+      render(<MobileMenu />);
+      const toggle = screen.getByRole("button", { name: "Toggle menu" });
+      await user.click(toggle);
+      await user.type(screen.getByRole("combobox"), "Kane");
+      const suggestion = await screen.findByRole("option", {
+        name: /Harry Kane/,
+      });
+      const result =
+        destination === "suggestion"
+          ? suggestion
+          : screen.getByRole("link", { name: "View all results" });
+      await user.click(result);
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+      expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
     },
   );
 

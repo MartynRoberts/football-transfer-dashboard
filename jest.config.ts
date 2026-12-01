@@ -21,4 +21,15 @@ const config: Config = {
   testPathIgnorePatterns: ["<rootDir>/.next/", "<rootDir>/node_modules/"],
 };
 
-export default createJestConfig(config);
+const resolveJestConfig = createJestConfig(config);
+
+export default async function getJestConfig() {
+  const resolved = await resolveJestConfig();
+  return {
+    ...resolved,
+    // MSW uses ESM-only dependencies that need Jest's existing SWC transform.
+    transformIgnorePatterns: resolved.transformIgnorePatterns?.map((pattern) =>
+      pattern.replace("/node_modules/", "/node_modules/(?!(rettime|until-async|@open-draft/deferred-promise)/)"),
+    ),
+  };
+}
