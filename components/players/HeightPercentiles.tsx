@@ -21,16 +21,16 @@ function HeightPercentile({
     <div>
       <div className="mb-2 flex min-w-0 items-center gap-2 sm:gap-3">
         <div
-          className="relative h-2 flex-1 rounded-full bg-slate-200"
+          className="relative h-2 flex-1 rounded-full bg-track"
           aria-hidden="true"
         >
           <div
-            className="bg-brand h-full rounded-full"
+            className="bg-brand-link h-full rounded-full"
             style={{ width: `${boundedValue}%` }}
           />
 
           <span
-            className="bg-brand absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-sm"
+            className="bg-brand-link absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-surface shadow-sm"
             style={{ left: `${boundedValue}%` }}
           />
         </div>
@@ -40,7 +40,7 @@ function HeightPercentile({
         </span>
       </div>
 
-      <p className="text-sm text-slate-600">{comparisonText}</p>
+      <p className="text-sm text-secondary">{comparisonText}</p>
     </div>
   );
 }
@@ -60,7 +60,7 @@ export default function HeightPercentiles({
 
   return (
     <section className="analytics-panel">
-      <h2 className="text-sm text-gray-600">Height</h2>
+      <h2 className="text-sm text-secondary">Height</h2>
       <div className="mt-1 text-xl font-semibold">{player.height}cm</div>
 
       <div className="grid gap-5 mt-4">

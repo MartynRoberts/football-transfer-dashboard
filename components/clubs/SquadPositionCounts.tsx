@@ -142,7 +142,7 @@ export default function SquadPositionCounts({
       <div className="mb-4">
         <h2 className="section-title mb-0">Squad position counts</h2>
 
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-secondary">
           A count of the primary positions players prefer along with secondary
           options where players might be less familiar in the role.
         </p>
@@ -151,13 +151,13 @@ export default function SquadPositionCounts({
       <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {positionCounts.map((count) => (
           <div key={count.position} className="analytics-panel">
-            <div className="text-sm font-medium text-slate-600">
+            <div className="text-sm font-medium text-secondary">
               {count.position}
             </div>
 
             <div className="mt-1 text-3xl font-bold">{count.primary}</div>
 
-            <div className="mt-2 flex gap-3 text-xs text-slate-600">
+            <div className="mt-2 flex gap-3 text-xs text-secondary">
               <span>+{count.secondary} secondary</span>
             </div>
           </div>

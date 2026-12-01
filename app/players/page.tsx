@@ -13,7 +13,7 @@ export default function PlayersPage() {
     <main id="main-content" tabIndex={-1} className="app-page">
       <h1 className="page-title mb-2">Players</h1>
 
-      <p className="mb-6 text-slate-600">Browse players by surname.</p>
+      <p className="mb-6 text-secondary">Browse players by surname.</p>
 
       <nav
         aria-label="Player surname index"

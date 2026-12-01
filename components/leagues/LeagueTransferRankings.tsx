@@ -21,12 +21,12 @@ export default function LeagueTransferRankings({
     <div className="grid gap-10 xl:grid-cols-2">
       <section>
         <h2 className="section-title" id={spendingHeadingId}>Biggest spenders by league</h2>
-        <p className="mb-4 text-sm text-slate-600">
+        <p className="mb-4 text-sm text-secondary">
           {seasons.join(", ")} · Known transfer fees
         </p>
           <div className="analytics-frame mobile-card-table overflow-x-auto">
             <table className="w-full sm:min-w-[620px]" role="table" aria-labelledby={spendingHeadingId}>
-            <thead role="rowgroup" className="bg-slate-100 text-left text-sm">
+            <thead role="rowgroup" className="bg-surface-muted text-left text-sm">
               <tr role="row">
                 <th role="columnheader" scope="col" className="p-3">#</th>
                 <th role="columnheader" scope="col" className="p-3">League</th>
@@ -38,7 +38,7 @@ export default function LeagueTransferRankings({
             <tbody role="rowgroup">
               {finances.map((league, index) => (
                 <tr role="row" key={league.id} className="border-t">
-                  <td role="cell" className="p-3 text-slate-600">
+                  <td role="cell" className="p-3 text-secondary">
                     <span className="table-card-label" aria-hidden="true">Rank</span>
                     {index + 1}
                   </td>
@@ -67,12 +67,12 @@ export default function LeagueTransferRankings({
 
       <section>
         <h2 className="section-title" id={efficiencyHeadingId}>Most efficient spenders by league</h2>
-        <p className="mb-4 text-sm text-slate-600">
+        <p className="mb-4 text-sm text-secondary">
           Fees compared with player valuations across {seasons.length} seasons
         </p>
           <div className="analytics-frame mobile-card-table overflow-x-auto">
             <table className="w-full sm:min-w-[540px]" role="table" aria-labelledby={efficiencyHeadingId}>
-            <thead role="rowgroup" className="bg-slate-100 text-left text-sm">
+            <thead role="rowgroup" className="bg-surface-muted text-left text-sm">
               <tr role="row">
                 <th role="columnheader" scope="col" className="p-3">#</th>
                 <th role="columnheader" scope="col" className="p-3">League</th>
@@ -83,7 +83,7 @@ export default function LeagueTransferRankings({
             <tbody role="rowgroup">
               {efficient.map((league, index) => (
                 <tr role="row" key={league.id} className="border-t">
-                  <td role="cell" className="p-3 text-slate-600">
+                  <td role="cell" className="p-3 text-secondary">
                     <span className="table-card-label" aria-hidden="true">Rank</span>
                     {index + 1}
                   </td>
@@ -95,8 +95,8 @@ export default function LeagueTransferRankings({
                     data-label="Efficiency"
                     className={`p-3 text-right font-semibold ${
                       league.efficiencyScore >= 0
-                        ? "text-emerald-700"
-                        : "text-red-700"
+                        ? "text-positive"
+                        : "text-negative"
                     }`}
                   >
                     {formatMoney(league.efficiencyScore)}

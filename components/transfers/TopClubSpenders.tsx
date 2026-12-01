@@ -26,13 +26,13 @@ export default function TopClubSpenders({
       <div className="mb-4">
         <h2 className="section-title mb-0">Top 10 biggest spenders</h2>
 
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-secondary">
           {season} season, based on known transfer fees.
         </p>
       </div>
 
       {clubs.length === 0 ? (
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-secondary">
           No current-season spending data available.
         </p>
       ) : (
@@ -43,9 +43,9 @@ export default function TopClubSpenders({
             return (
               <div
                 key={club.id}
-                className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-2 border-b border-slate-200 p-3 last:border-b-0 sm:grid-cols-[2rem_minmax(0,1fr)_auto] sm:gap-3 sm:p-4"
+                className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-2 border-b border-divider p-3 last:border-b-0 sm:grid-cols-[2rem_minmax(0,1fr)_auto] sm:gap-3 sm:p-4"
               >
-                <span className="text-sm font-bold text-slate-600">
+                <span className="text-sm font-bold text-secondary">
                   {index + 1}
                 </span>
 
@@ -53,7 +53,7 @@ export default function TopClubSpenders({
                   <div className="flex items-baseline justify-between gap-3">
                     <Link
                       href={`/clubs/${club.slug}`}
-                      className="text-brand truncate font-semibold hover:underline"
+                      className="text-brand-link truncate font-semibold hover:underline"
                     >
                       <ClubName club={club} size={24} />
                     </Link>
@@ -63,7 +63,7 @@ export default function TopClubSpenders({
                     </span>
                   </div>
 
-                  <div className="mt-1 flex justify-between gap-3 text-xs text-slate-600">
+                  <div className="mt-1 flex justify-between gap-3 text-xs text-secondary">
                     <span className="truncate">
                       {club.leagueName ?? "Unknown league"}
                     </span>
@@ -74,7 +74,7 @@ export default function TopClubSpenders({
                     </span>
                   </div>
 
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface-muted">
                     <div
                       className="bg-brand h-full rounded-full"
                       style={{

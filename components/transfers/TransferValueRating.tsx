@@ -22,13 +22,13 @@ interface Assessment {
 }
 
 const ratingClasses: Record<Rating, string> = {
-  "Exceptional value": "bg-emerald-100 text-emerald-800",
-  "Excellent value": "bg-green-100 text-green-800",
-  "Good value": "bg-lime-100 text-lime-800",
-  "Fair value": "bg-slate-100 text-slate-700",
-  "Poor value": "bg-amber-100 text-amber-800",
-  "Very poor value": "bg-red-100 text-red-800",
-  Unrated: "bg-slate-100 text-slate-600",
+  "Exceptional value": "bg-positive-soft text-positive-strong",
+  "Excellent value": "bg-success-soft text-success",
+  "Good value": "bg-lime-soft text-lime-strong",
+  "Fair value": "bg-surface-muted text-secondary-strong",
+  "Poor value": "bg-warning-soft text-warning",
+  "Very poor value": "bg-negative-soft text-negative-strong",
+  Unrated: "bg-surface-muted text-secondary",
 };
 
 function assessBuyerValue(fee: number, marketValue: number): Assessment {
@@ -186,7 +186,7 @@ export default function TransferValueRating({
       </span>
 
       {assessment.detail && (
-        <div className="mt-2 text-xs leading-relaxed text-slate-600">
+        <div className="mt-2 text-xs leading-relaxed text-secondary">
           {assessment.detail}
         </div>
       )}

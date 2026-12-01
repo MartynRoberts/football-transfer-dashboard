@@ -48,20 +48,20 @@ export default function WorstValueTransfers({
           Worst value individual player transfers
         </h2>
 
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-secondary">
           {season} — biggest difference between fee paid and valuation.
         </p>
       </div>
 
       {transfers.length === 0 ? (
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-secondary">
           No overpriced current-season transfers available.
         </p>
       ) : (
         <div className="mobile-card-table overflow-x-auto">
           <table className="w-full border" role="table" aria-labelledby={headingId}>
             <thead role="rowgroup">
-              <tr role="row" className="border-b bg-gray-100">
+              <tr role="row" className="border-b bg-surface-muted">
                 <th role="columnheader" scope="col" className="p-3 text-left">#</th>
                 <th role="columnheader" scope="col" className="p-3 text-left">Player</th>
                 <th role="columnheader" scope="col" className="p-3 text-left">From</th>
@@ -77,7 +77,7 @@ export default function WorstValueTransfers({
               {transfers.map((transfer, index) => (
                 <tr role="row" key={transfer.id} className="border-b">
                   <td role="cell"
-                    className="p-3 font-semibold text-slate-600"
+                    className="p-3 font-semibold text-secondary"
 >
                     <span className="table-card-label" aria-hidden="true">Rank</span>
                     {index + 1}
@@ -87,7 +87,7 @@ export default function WorstValueTransfers({
                     <span className="table-card-label" aria-hidden="true">Player</span>
                     <Link
                       href={`/players/${transfer.player.slug}`}
-                      className="text-brand font-medium hover:underline"
+                      className="text-brand-link font-medium hover:underline"
                     >
                       {transfer.player.name}
                     </Link>
@@ -132,7 +132,7 @@ export default function WorstValueTransfers({
                   </td>
 
                   <td role="cell"
-                    className="whitespace-nowrap p-3 font-semibold text-red-700"
+                    className="whitespace-nowrap p-3 font-semibold text-negative"
 >
                     <span className="table-card-label" aria-hidden="true">Value lost</span>
                     Worth {formatPounds(transfer.valueDifference)} less than paid

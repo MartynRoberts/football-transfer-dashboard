@@ -28,7 +28,7 @@ export default function SearchResultCard({
       <ResultImage result={result} size={imageSize} />
       <span className="min-w-0">
         <span className="block truncate font-medium">{result.name}</span>
-        <span className="block truncate text-xs capitalize text-slate-600">
+        <span className="block truncate text-xs capitalize text-secondary">
           {result.type}
           {result.detail ? ` · ${result.detail}` : ""}
         </span>

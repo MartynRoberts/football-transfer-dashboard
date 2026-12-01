@@ -61,7 +61,7 @@ export default function MarketValueChart({ data }: MarketValueChartProps) {
       aria-label="Player market value history line chart"
       aria-describedby={summaryId}
     >
-      <figcaption id={summaryId} className="mb-3 text-sm text-slate-600">
+      <figcaption id={summaryId} className="mb-3 text-sm text-secondary">
         {chartData.length === 1 ? (
           "Recorded market value: "
         ) : (
@@ -85,7 +85,7 @@ export default function MarketValueChart({ data }: MarketValueChartProps) {
               left: 8,
             }}
           >
-            <CartesianGrid strokeDasharray="3 3" vertical={false} />
+            <CartesianGrid stroke="var(--ui-divider)" strokeDasharray="3 3" vertical={false} />
 
             <XAxis
               dataKey="timestamp"
@@ -97,6 +97,7 @@ export default function MarketValueChart({ data }: MarketValueChartProps) {
               tickMargin={12}
               height={40}
               minTickGap={35}
+              tick={{ fill: "var(--ui-secondary)" }}
               tickLine={false}
               axisLine={false}
             />
@@ -104,6 +105,7 @@ export default function MarketValueChart({ data }: MarketValueChartProps) {
             <YAxis
               tickFormatter={(value) => formatPounds(Number(value))}
               width={60}
+              tick={{ fill: "var(--ui-secondary)" }}
               tickLine={false}
               axisLine={false}
             />
@@ -114,8 +116,13 @@ export default function MarketValueChart({ data }: MarketValueChartProps) {
                 "Market value",
               ]}
               labelFormatter={(label) => formatDate(Number(label))}
+              itemStyle={{ color: "var(--ui-foreground)" }}
+              cursor={{ stroke: "var(--ui-secondary)" }}
               contentStyle={{
                 borderRadius: "0.5rem",
+                backgroundColor: "var(--ui-surface)",
+                borderColor: "var(--ui-divider)",
+                color: "var(--ui-foreground)",
               }}
             />
 
@@ -132,7 +139,7 @@ export default function MarketValueChart({ data }: MarketValueChartProps) {
               activeDot={{
                 r: 6,
               }}
-              className="text-brand"
+              className="text-brand-link"
             />
           </LineChart>
         </ResponsiveContainer>
@@ -155,7 +162,7 @@ export default function MarketValueChart({ data }: MarketValueChartProps) {
           </thead>
           <tbody>
             {chartData.map((point, index) => (
-              <tr key={index} className="border-t border-slate-200">
+              <tr key={index} className="border-t border-divider">
                 <td className="py-1 pr-2">
                   <time
                     dateTime={new Date(point.timestamp)

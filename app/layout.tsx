@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/navigation/Navbar";
+import ThemeToggle from "@/components/navigation/ThemeToggle";
+import { themeBootstrap } from "@/lib/theme";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/metadata";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -48,7 +50,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+      </head>
       <body className="min-h-full">
         <a href="#main-content" className="skip-link">
           Skip to main content
@@ -57,6 +62,7 @@ export default function RootLayout({
 
         <div className="min-h-screen">{children}</div>
 
+        <ThemeToggle />
         <Analytics />
       </body>
     </html>

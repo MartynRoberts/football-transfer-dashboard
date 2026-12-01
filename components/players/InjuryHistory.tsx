@@ -54,12 +54,12 @@ export default function InjuryHistory({
       )}
 
       {metric?.recurrentInjuryWarning && (
-        <div className="mb-6 border border-amber-300 bg-amber-50 p-4">
-          <div className="font-semibold text-amber-900">
+        <div className="mb-6 border border-warning-edge bg-warning-subtle p-4">
+          <div className="font-semibold text-warning-strong">
             Recurrent injury warning
           </div>
 
-          <p className="mt-1 text-sm text-amber-800">
+          <p className="mt-1 text-sm text-warning">
             {metric.recurrentInjuryGroup ?? "A similar injury"} has been
             recorded {metric.recurrentInjuryCount ?? 0} times.
           </p>
@@ -67,12 +67,12 @@ export default function InjuryHistory({
       )}
 
       {injuries.length === 0 ? (
-        <p className="text-slate-600">No injury records available.</p>
+        <p className="text-secondary">No injury records available.</p>
       ) : (
         <div className="mobile-card-table overflow-x-auto">
           <table className="w-full border" role="table" aria-labelledby={headingId}>
             <thead role="rowgroup">
-              <tr role="row" className="border-b bg-slate-50">
+              <tr role="row" className="border-b bg-surface-subtle">
                 <th role="columnheader" scope="col" className="p-3 text-left">Injury</th>
 
                 <th role="columnheader" scope="col" className="p-3 text-left">Season</th>
@@ -140,11 +140,11 @@ function InjuryInsightCard({
 }) {
   return (
     <div className="analytics-panel">
-      <div className="text-sm text-slate-600">{label}</div>
+      <div className="text-sm text-secondary">{label}</div>
 
       <div className="mt-1 text-2xl font-semibold">{value}</div>
 
-      {detail && <div className="mt-1 text-sm text-slate-600">{detail}</div>}
+      {detail && <div className="mt-1 text-sm text-secondary">{detail}</div>}
     </div>
   );
 }

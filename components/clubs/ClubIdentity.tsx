@@ -36,7 +36,7 @@ export default function ClubIdentity({
           <h1 className="page-title">{club.name}</h1>
         ) : showLeague ? (
           <p
-            className={`break-words font-semibold text-slate-900 ${link ? "entity-title" : ""}`}
+            className={`break-words font-semibold text-foreground ${link ? "entity-title" : ""}`}
           >
             {club.name}
           </p>
@@ -48,14 +48,14 @@ export default function ClubIdentity({
           </h1>
         ) : (
           <h1
-            className={`break-words font-semibold text-slate-900 ${link ? "entity-title" : ""}`}
+            className={`break-words font-semibold text-foreground ${link ? "entity-title" : ""}`}
           >
             {club.name}
           </h1>
         )}
 
         {showLeague && club.league && (
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-secondary">
             {linkLeague ? (
               <Link
                 href={`/leagues/${club.league.slug}`}

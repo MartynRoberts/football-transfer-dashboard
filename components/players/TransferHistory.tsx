@@ -52,12 +52,12 @@ export default function TransferHistory({
       <h2 className="section-title" id={headingId}>{title}</h2>
 
       {transfers.length === 0 ? (
-        <p className="text-gray-600">{emptyMessage}</p>
+        <p className="text-secondary">{emptyMessage}</p>
       ) : (
         <div className="mobile-card-table overflow-x-auto">
           <table className="w-full border" role="table" aria-labelledby={headingId}>
             <thead role="rowgroup">
-              <tr role="row" className="border-b bg-gray-100">
+              <tr role="row" className="border-b bg-surface-muted">
                 <th role="columnheader" scope="col" className="p-3 text-left">Date</th>
 
                 {showPlayer && <th role="columnheader" scope="col" className="p-3 text-left">Player</th>}
@@ -88,7 +88,7 @@ export default function TransferHistory({
                       {transfer.player ? (
                         <Link
                           href={`/players/${transfer.player.slug}`}
-                          className="text-brand font-medium hover:underline"
+                          className="text-brand-link font-medium hover:underline"
                         >
                           {transfer.player.name}
                         </Link>

@@ -152,7 +152,7 @@ export default function PlayerPositionsPitch({
     <section className="flex min-w-0 flex-col gap-4 sm:flex-row">
       <div className="shrink-0 sm:w-40">
         <div className="analytics-panel flex h-full flex-col items-start text-sm">
-          <h2 className="text-sm text-gray-600">Positions</h2>
+          <h2 className="text-sm text-secondary">Positions</h2>
 
           <span className="flex items-center gap-2 mt-4 mb-2">
             <span className="size-3 rounded-full bg-lime-200 ring-2 ring-lime-100" />
