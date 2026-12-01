@@ -95,6 +95,18 @@ npm run test:watch     # Run tests interactively while developing
 npm run test:coverage  # Run tests and enforce coverage thresholds
 ```
 
+## Storybook
+
+Run `npm run storybook` and open [http://localhost:6006](http://localhost:6006)
+to preview dashboard components using fixture data. Storybook runs independently
+of the Next.js dev server, database, and Transfermarkt API. It requires Node.js
+20.19+ on Node 20, or Node.js 22.12+.
+
+Stories live beside their components in `*.stories.tsx` files. Use the Theme
+toolbar to switch between system, light, and dark settings, and the Accessibility
+panel to check the current story. Run `npm run build-storybook` to generate the
+static site in `storybook-static/`.
+
 ## Testing
 
 The automated test suite covers business rules, responsive component markup,
