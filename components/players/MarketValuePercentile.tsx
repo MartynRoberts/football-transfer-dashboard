@@ -18,7 +18,7 @@ export default function MarketValuePercentile({
           <div className="font-medium">{label}</div>
 
           {description && (
-            <div className="text-sm text-slate-600">{description}</div>
+            <div className="text-sm text-secondary">{description}</div>
           )}
         </div>
 
@@ -28,11 +28,11 @@ export default function MarketValuePercentile({
       </div>
 
       <div
-        className="h-2.5 overflow-hidden rounded-full bg-slate-200"
+        className="h-2.5 overflow-hidden rounded-full bg-track"
         aria-hidden="true"
       >
         <div
-          className="bg-brand h-full rounded-full transition-[width]"
+          className="bg-brand-link h-full rounded-full transition-[width]"
           style={{
             width: `${percentage}%`,
           }}

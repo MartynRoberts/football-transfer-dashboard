@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ChevronUp } from "lucide-react";
 
 export interface SectionNavItem {
   id: string;
@@ -234,7 +235,7 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
           }}
           aria-label="Back to top"
         >
-          ↑ <span className="hidden sm:inline">Top</span>
+          <ChevronUp size={18} aria-hidden="true" />
         </button>
       )}
     </>

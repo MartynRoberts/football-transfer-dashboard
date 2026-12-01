@@ -7,9 +7,9 @@ export default function Card({ children, className = "" }: CardProps) {
   return (
     <div
       className={`
-        bg-white 
+        bg-surface
         border 
-        border-slate-200 
+        border-divider
         rounded-xl
         shadow-sm 
         p-4

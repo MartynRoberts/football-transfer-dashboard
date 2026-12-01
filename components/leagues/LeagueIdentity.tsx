@@ -58,16 +58,16 @@ export default function LeagueIdentity({
       ) : !link && h1 && country ? (
         <div className="ml-2">
           <h1 className="page-title">{league.name}</h1>
-          <p className="text-gray-600">{league.country ?? "Unknown country"}</p>
+          <p className="text-secondary">{league.country ?? "Unknown country"}</p>
         </div>
       ) : country ? (
         <div>
           {headingLevel === 2 ? (
-            <h2 className="font-semibold text-slate-900">{league.name}</h2>
+            <h2 className="font-semibold text-foreground">{league.name}</h2>
           ) : (
-            <h3 className="font-semibold text-slate-900">{league.name}</h3>
+            <h3 className="font-semibold text-foreground">{league.name}</h3>
           )}
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-secondary">
             {league.country ?? "Unknown country"}
           </p>
         </div>

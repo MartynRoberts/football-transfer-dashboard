@@ -46,7 +46,7 @@ export function LeagueAnalyticsSkeleton() {
       className="grid gap-10 lg:grid-cols-2"
     >
       {Array.from({ length: 4 }, (_, index) => (
-        <div key={index} className="h-72 animate-pulse bg-slate-100" />
+        <div key={index} className="h-72 animate-pulse bg-surface-muted" />
       ))}
     </div>
   );

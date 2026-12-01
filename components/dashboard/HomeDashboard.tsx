@@ -12,10 +12,10 @@ import SectionNav from "@/components/navigation/SectionNav";
 
 export default function HomeDashboard() {
   return (
-    <main id="main-content" tabIndex={-1} className="home app-page page-stack">
+    <main id="main-content" tabIndex={-1} className="page-stack">
       <section
         id="overview"
-        className="section-anchor relative left-1/2 w-screen -translate-x-1/2 overflow-hidden bg-slate-950 text-white"
+        className="section-anchor relative overflow-hidden bg-slate-950 text-white"
       >
         <Image
           src="/hero.jpg"
@@ -53,18 +53,20 @@ export default function HomeDashboard() {
         </div>
       </section>
 
-      <SectionNav
-        items={[
-          { id: "overview", label: "Overview" },
-          { id: "latest-transfers", label: "Latest transfers" },
-          { id: "club-spending", label: "Club spending" },
-          { id: "transfer-value", label: "Transfer value" },
-          { id: "record-fees", label: "Record fees" },
-        ]}
-      />
-      <Suspense fallback={<p role="status">Loading transfer analytics</p>}>
-        <HomeTransferAnalytics />
-      </Suspense>
+      <div className="home-content app-page page-stack">
+        <SectionNav
+          items={[
+            { id: "overview", label: "Overview" },
+            { id: "latest-transfers", label: "Latest transfers" },
+            { id: "club-spending", label: "Club spending" },
+            { id: "transfer-value", label: "Transfer value" },
+            { id: "record-fees", label: "Record fees" },
+          ]}
+        />
+        <Suspense fallback={<p role="status">Loading transfer analytics</p>}>
+          <HomeTransferAnalytics />
+        </Suspense>
+      </div>
     </main>
   );
 }

@@ -31,7 +31,7 @@ export default function MarketValueHistory({
     <section>
       <h2 className="section-title">Market Value History</h2>
       {histories.length === 0 ? (
-        <p className="text-gray-600">No market values recorded.</p>
+        <p className="text-secondary">No market values recorded.</p>
       ) : (
         <div className="flex min-w-0 flex-col gap-4 xl:flex-row">
           <div className="analytics-panel min-w-0 flex-1 sm:px-4">

@@ -210,7 +210,7 @@ export default function SearchBar({
         {status}
       </p>
       {open && (
-        <div className="absolute right-0 z-50 mt-2 max-h-96 w-full min-w-64 overflow-y-auto rounded-lg border border-slate-200 bg-white py-2 text-slate-900 shadow-xl">
+        <div className="absolute right-0 z-50 mt-2 max-h-96 w-full min-w-64 overflow-y-auto rounded-lg border border-divider bg-surface py-2 text-foreground shadow-xl">
           {expanded ? (
             <div id={listboxId} role="listbox" aria-label="Search suggestions">
               {options.map((result, index) => (
@@ -223,20 +223,20 @@ export default function SearchBar({
                   tabIndex={-1}
                   onMouseDown={(event) => event.preventDefault()}
                   onNavigate={navigateToResult}
-                  className={`block px-3 py-2 no-underline ${activeIndex === index ? "bg-sky-50" : "hover:bg-slate-50"}`}
+                  className={`block px-3 py-2 no-underline ${activeIndex === index ? "bg-brand-soft" : "hover:bg-surface-subtle"}`}
                 >
                   <SearchResultCard result={result} compact />
                 </Link>
               ))}
             </div>
           ) : (
-            <p aria-hidden="true" className="px-3 py-2 text-sm text-slate-600">
+            <p aria-hidden="true" className="px-3 py-2 text-sm text-secondary">
               {status}
             </p>
           )}
           <Link
             href={`/search?q=${encodeURIComponent(query.trim())}`}
-            className="mt-1 block border-t border-slate-200 px-3 pt-2 text-sm font-medium text-brand"
+            className="mt-1 block border-t border-divider px-3 pt-2 text-sm font-medium text-brand-link"
             onNavigate={navigateToResult}
           >
             View all results

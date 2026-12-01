@@ -12,7 +12,7 @@ export default function PlayerDiscipline({
     return (
       <section>
         <h2 className="section-title" id={headingId}>Discipline</h2>
-        <p className="text-slate-600">No disciplinary statistics available.</p>
+        <p className="text-secondary">No disciplinary statistics available.</p>
       </section>
     );
   }
@@ -24,7 +24,7 @@ export default function PlayerDiscipline({
       <div className="mobile-card-table overflow-x-auto">
         <table className="w-full border" role="table" aria-labelledby={headingId}>
           <thead role="rowgroup">
-            <tr role="row" className="border-b bg-slate-50">
+            <tr role="row" className="border-b bg-surface-subtle">
               <th role="columnheader" scope="col" className="p-3 text-left">Season</th>
               <th role="columnheader" scope="col" className="p-3 text-left">Appearances</th>
               <th role="columnheader" scope="col" className="p-3 text-left">Yellow cards</th>

@@ -54,7 +54,7 @@ export default function ClubTransferTable({
       <h2 className="section-title" id={headingId}>{title}</h2>
 
       {transfers.length === 0 ? (
-        <p className="text-gray-600">No {direction} transfers.</p>
+        <p className="text-secondary">No {direction} transfers.</p>
       ) : (
         <div className="mobile-card-table overflow-x-auto">
           <table className="w-full table-fixed border sm:min-w-[920px]" role="table" aria-labelledby={headingId}>
@@ -67,7 +67,7 @@ export default function ClubTransferTable({
               <col className="w-[18%]" />
             </colgroup>
             <thead role="rowgroup">
-              <tr role="row" className="border-b bg-gray-100">
+              <tr role="row" className="border-b bg-surface-muted">
                 <th role="columnheader" scope="col" className="px-4 py-3 text-left">Player</th>
                 <th role="columnheader" scope="col" className="px-4 py-3 text-left">From</th>
                 <th role="columnheader" scope="col" className="px-4 py-3 text-left">To</th>
@@ -87,7 +87,7 @@ export default function ClubTransferTable({
                       <span className="table-card-label" aria-hidden="true">Player</span>
                       <Link
                         href={`/players/${transfer.player.slug}`}
-                        className="text-brand block truncate hover:underline"
+                        className="text-brand-link block truncate hover:underline"
                         title={transfer.player.name}
                       >
                         {transfer.player.name}

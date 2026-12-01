@@ -12,7 +12,7 @@ export default function GoalsAndAssists({
     <section>
       <h2 className="section-title">Goals and Assists</h2>
       {seasons.length === 0 ? (
-        <p className="text-slate-600">No seasonal statistics available.</p>
+        <p className="text-secondary">No seasonal statistics available.</p>
       ) : (
         <div className="space-y-4">
           {seasons.map((season) => (
@@ -78,8 +78,8 @@ export default function GoalsAndAssists({
                 />
                 {/* COMMENT OUT UNTIL FIX IMPLEMENTED FOR TOAL TEAM GOALS */}
                 {/*}
-                <div className="bg-slate-50 p-4">
-                  <div className="text-sm text-slate-600">
+                <div className="bg-surface-subtle p-4">
+                  <div className="text-sm text-secondary">
                     Team goal involvement
                   </div>
                   <div className="mt-1 text-2xl font-semibold">
@@ -87,13 +87,13 @@ export default function GoalsAndAssists({
                       ? `${season.involvement.percentage}%`
                       : "-"}
                   </div>
-                  <div className="text-sm text-slate-600">
+                  <div className="text-sm text-secondary">
                     {season.involvement.goalContributions} of{" "}
                     {season.involvement.teamGoals} team goals
                   </div>
                   {season.involvement.percentage !== null && (
                     <div
-                      className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200"
+                      className="mt-3 h-2 overflow-hidden rounded-full bg-track"
                       aria-hidden="true"
                     >
                       <div
@@ -125,10 +125,10 @@ function PerformanceCard({
   detail?: string;
 }) {
   return (
-    <div className="bg-slate-50 p-3 sm:p-4">
-      <div className="text-sm text-slate-600">{label}</div>
+    <div className="bg-surface-subtle p-3 sm:p-4">
+      <div className="text-sm text-secondary">{label}</div>
       <div className="mt-1 text-2xl font-semibold">{value}</div>
-      {detail && <div className="text-sm text-slate-600">{detail}</div>}
+      {detail && <div className="text-sm text-secondary">{detail}</div>}
     </div>
   );
 }

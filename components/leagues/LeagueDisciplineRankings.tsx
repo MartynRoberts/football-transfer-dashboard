@@ -13,7 +13,7 @@ export default function LeagueDisciplineRankings({
     return (
       <section>
         <h2 className="section-title">Club discipline rankings</h2>
-        <p className="text-slate-600">No disciplinary statistics available.</p>
+        <p className="text-secondary">No disciplinary statistics available.</p>
       </section>
     );
   }
@@ -21,7 +21,7 @@ export default function LeagueDisciplineRankings({
   return (
     <section>
       <h2 className="section-title">Club discipline rankings</h2>
-      <p className="mb-4 text-sm text-slate-600">
+      <p className="mb-4 text-sm text-secondary">
         Best and worst discipline for {season}, ranked by cards per league match
       </p>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -36,7 +36,7 @@ export default function LeagueDisciplineRankings({
           favourable={false}
         />
       </div>
-      <p className="mt-3 text-xs text-slate-600">
+      <p className="mt-3 text-xs text-secondary">
         Match coverage is estimated from player minutes, with appearances used
         when coverage is incomplete.
       </p>
@@ -56,28 +56,28 @@ function Ranking({
   return (
     <article className="analytics-panel">
       <h3
-        className={`text-lg font-semibold ${favourable ? "text-emerald-700" : "text-red-700"}`}
+        className={`text-lg font-semibold ${favourable ? "text-positive" : "text-negative"}`}
       >
         {title}
       </h3>
-      <div className="mt-4 divide-y divide-slate-200">
+      <div className="mt-4 divide-y divide-divider">
         {clubs.map((club, index) => (
           <div
             key={club.id}
             className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 py-3 first:pt-0 last:pb-0"
           >
-            <span className="font-semibold text-slate-600">{index + 1}</span>
+            <span className="font-semibold text-secondary">{index + 1}</span>
             <div className="min-w-0">
               <Link href={`/clubs/${club.slug}`}>
                 <ClubName club={club} size={24} />
               </Link>
-              <p className="ml-8 text-xs text-slate-600">{club.leagueName}</p>
+              <p className="ml-8 text-xs text-secondary">{club.leagueName}</p>
             </div>
             <div className="text-right">
               <p className="font-semibold">
                 {club.cardsPerMatch.toFixed(2)} cards
               </p>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-secondary">
                 {club.yellowCards} yellow · {club.redCards} red
               </p>
             </div>

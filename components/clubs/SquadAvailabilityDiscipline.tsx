@@ -74,7 +74,7 @@ function BenchmarkTrack({
 
   return (
     <div className="mt-5">
-      <div className="flex justify-between gap-4 text-xs text-slate-600">
+      <div className="flex justify-between gap-4 text-xs text-secondary">
         <span>{benchmark.favourableLabel}</span>
         <span className="text-right">{benchmark.unfavourableLabel}</span>
       </div>
@@ -91,11 +91,11 @@ function BenchmarkTrack({
       </div>
 
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-        <p className="font-semibold text-slate-900">
+        <p className="font-semibold text-foreground">
           {ordinal(benchmark.rank)} of {benchmark.teamCount} {leagueName} teams
         </p>
 
-        <p className="text-sm text-slate-600">{benchmark.comparisonText}</p>
+        <p className="text-sm text-secondary">{benchmark.comparisonText}</p>
       </div>
     </div>
   );
@@ -110,29 +110,29 @@ function StatCard({
 }) {
   return (
     <article className="analytics-panel">
-      <p className="text-sm font-semibold uppercase tracking-wide text-slate-600">
+      <p className="text-sm font-semibold uppercase tracking-wide text-secondary">
         {data.title}
       </p>
 
       <div className="mt-4">
-        <p className="text-sm text-slate-600">{data.headlineLabel}</p>
-        <p className="mt-1 text-3xl font-bold text-slate-950">
+        <p className="text-sm text-secondary">{data.headlineLabel}</p>
+        <p className="mt-1 text-3xl font-bold text-foreground">
           {data.headlineValue}
         </p>
       </div>
 
       <BenchmarkTrack benchmark={data.benchmark} leagueName={leagueName} />
 
-      <dl className="mt-6 divide-y divide-slate-200">
+      <dl className="mt-6 divide-y divide-divider">
         {data.rows.map((row) => (
           <div
             key={row.label}
             className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 py-3 first:pt-0 last:pb-0"
           >
-            <dt className="text-sm text-slate-600">{row.label}</dt>
-            <dd className="font-semibold text-slate-950">{row.value}</dd>
+            <dt className="text-sm text-secondary">{row.label}</dt>
+            <dd className="font-semibold text-foreground">{row.value}</dd>
             {row.comparison && (
-              <dd className="col-span-2 text-xs text-slate-600">
+              <dd className="col-span-2 text-xs text-secondary">
                 {row.comparison}
               </dd>
             )}
@@ -140,7 +140,7 @@ function StatCard({
         ))}
       </dl>
 
-      {data.note && <p className="mt-5 text-xs text-slate-600">{data.note}</p>}
+      {data.note && <p className="mt-5 text-xs text-secondary">{data.note}</p>}
     </article>
   );
 }
@@ -161,7 +161,7 @@ export default function SquadAvailabilityDiscipline({
           >
             Squad availability &amp; discipline
           </h2>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-secondary">
             {season} · {leagueName} · League matches only
           </p>
         </div>

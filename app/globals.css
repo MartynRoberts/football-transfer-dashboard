@@ -4,8 +4,6 @@
 
 @theme {
   --color-brand: #086c9f;
-  --color-brand-deep: #075985;
-  --color-brand-soft: color-mix(in srgb, var(--color-brand) 10%, white);
   --radius-control: 0.5rem;
   --radius-surface: 0.75rem;
   --font-sans:
@@ -16,11 +14,80 @@
     "Liberation Mono", monospace;
 }
 
+@theme inline {
+  --color-surface: var(--ui-surface);
+  --color-surface-subtle: var(--ui-surface-subtle);
+  --color-surface-muted: var(--ui-surface-muted);
+  --color-track: var(--ui-track);
+  --color-divider: var(--ui-divider);
+  --color-foreground: var(--ui-foreground);
+  --color-secondary: var(--ui-secondary);
+  --color-secondary-strong: var(--ui-secondary-strong);
+  --color-brand-link: var(--ui-brand-link);
+  --color-brand-soft: var(--ui-brand-soft);
+  --color-warning-subtle: var(--ui-warning-subtle);
+  --color-warning-soft: var(--ui-warning-soft);
+  --color-warning-edge: var(--ui-warning-edge);
+  --color-warning-strong: var(--ui-warning-strong);
+  --color-warning: var(--ui-warning);
+  --color-negative-soft: var(--ui-negative-soft);
+  --color-negative: var(--ui-negative);
+  --color-negative-strong: var(--ui-negative-strong);
+  --color-positive-soft: var(--ui-positive-soft);
+  --color-positive: var(--ui-positive);
+  --color-positive-strong: var(--ui-positive-strong);
+  --color-success-soft: var(--ui-success-soft);
+  --color-success: var(--ui-success);
+  --color-lime-soft: var(--ui-lime-soft);
+  --color-lime-strong: var(--ui-lime-strong);
+}
+
+:root {
+  color-scheme: light dark;
+  --ui-page: light-dark(#f8fafc, #0a1220);
+  --ui-page-glow: light-dark(rgb(14 165 233 / 5%), rgb(56 125 190 / 12%));
+  --ui-surface: light-dark(#fff, #141f30);
+  --ui-surface-subtle: light-dark(#f8fafc, #19263a);
+  --ui-surface-muted: light-dark(#f1f5f9, #223149);
+  --ui-track: light-dark(#e2e8f0, #34465f);
+  --ui-divider: light-dark(#e2e8f0, #33465f);
+  --ui-surface-border: light-dark(#dbe3ec, #30445c);
+  --ui-foreground: light-dark(#0f172a, #eef4fc);
+  --ui-secondary: light-dark(#475569, #b6c6db);
+  --ui-secondary-strong: light-dark(#334155, #d3e0ef);
+  --ui-brand-link: light-dark(#086c9f, #82cdf7);
+  --ui-brand-soft: light-dark(#e6f0f5, #223c53);
+  --ui-warning-subtle: light-dark(#fffbeb, #342912);
+  --ui-warning-soft: light-dark(#fef3c7, #473319);
+  --ui-warning-edge: light-dark(#fcd34d, #917043);
+  --ui-warning-strong: light-dark(#78350f, #ffdf9d);
+  --ui-warning: light-dark(#92400e, #ffce75);
+  --ui-negative-soft: light-dark(#fee2e2, #46252d);
+  --ui-negative: light-dark(#b91c1c, #fda4ab);
+  --ui-negative-strong: light-dark(#991b1b, #ffc2c5);
+  --ui-positive-soft: light-dark(#d1fae5, #153828);
+  --ui-positive: light-dark(#047857, #80ddb3);
+  --ui-positive-strong: light-dark(#065f46, #a0ecc5);
+  --ui-success-soft: light-dark(#dcfce7, #244030);
+  --ui-success: light-dark(#166534, #a8e7b6);
+  --ui-lime-soft: light-dark(#ecfccb, #353e20);
+  --ui-lime-strong: light-dark(#3f6212, #d8efa0);
+  --ui-brand-deep: light-dark(#075985, #9ed8fa);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 body {
   background:
-    radial-gradient(circle at 50% 0, rgb(14 165 233 / 5%), transparent 28rem),
-    #f8fafc;
-  color: #0f172a;
+    radial-gradient(circle at 50% 0, var(--ui-page-glow), transparent 28rem),
+    var(--ui-page);
+  color: var(--ui-foreground);
 }
 
 button:hover,
@@ -32,7 +99,7 @@ a:hover {
 #main-content:target:focus-visible,
 .section-anchor[tabindex="-1"]:focus-visible,
 .section-anchor :is(h1, h2, h3, h4, h5, h6)[tabindex="-1"]:focus-visible {
-  outline: 2px solid var(--color-brand);
+  outline: 2px solid var(--ui-brand-link);
   outline-offset: 3px;
 }
 
@@ -59,10 +126,10 @@ header nav a:hover {
 
 .card-link,
 .card-link:visited {
-  border: 1px solid color-mix(in srgb, var(--color-brand) 22%, #dbe3ec);
+  border: 1px solid color-mix(in srgb, var(--color-brand) 22%, var(--ui-surface-border));
   border-radius: var(--radius-surface);
-  background: rgb(255 255 255 / 90%);
-  color: var(--color-brand-deep);
+  background: color-mix(in srgb, var(--ui-surface) 90%, transparent);
+  color: var(--ui-brand-deep);
   padding: 1rem;
   text-decoration-line: none;
 }
@@ -77,28 +144,28 @@ header nav a:hover {
 }
 
 .card-link:hover {
-  border-color: color-mix(in srgb, var(--color-brand) 40%, #dbe3ec);
-  background: white;
+  border-color: color-mix(in srgb, var(--color-brand) 40%, var(--ui-surface-border));
+  background: var(--ui-surface);
   box-shadow: 0 10px 25px -12px rgb(15 23 42 / 28%);
   transform: translateY(-1px);
   text-decoration-line: none;
 }
 
 .card-link :is(h1, h2, h3, .font-semibold) {
-  color: var(--color-brand-deep);
+  color: var(--ui-brand-deep);
 }
 
 .card-link:hover :is(h1, h2, h3, .font-semibold) {
-  color: var(--color-brand);
+  color: var(--ui-brand-link);
 }
 
 .card-link:focus-visible {
-  outline: 2px solid var(--color-brand);
+  outline: 2px solid var(--ui-brand-link);
   outline-offset: 2px;
 }
 
 .card-static {
-  border-color: #d1d5db;
+  border-color: var(--ui-surface-border);
 }
 
 .app-page {
@@ -109,7 +176,8 @@ header nav a:hover {
   padding: 2rem 1rem;
 }
 
-.home.app-page {
+.home-content.app-page {
+  width: 100%;
   padding: 0 1rem 1rem;
 }
 
@@ -142,7 +210,7 @@ header nav a:hover {
 
 /* Entity names inside data surfaces consistently signal drill-down links. */
 :is(.analytics-frame, .analytics-panel, .mobile-card-table) a:not(.card-link) {
-  color: var(--color-brand-deep);
+  color: var(--ui-brand-deep);
   font-weight: 600;
   text-decoration-color: color-mix(
     in srgb,
@@ -159,12 +227,12 @@ header nav a:hover {
 
 .entity-link,
 .entity-link:visited {
-  color: var(--color-brand-deep);
+  color: var(--ui-brand-deep);
   text-decoration-line: none;
 }
 
 .entity-link .entity-title {
-  color: var(--color-brand-deep);
+  color: var(--ui-brand-deep);
   text-decoration-color: color-mix(
     in srgb,
     var(--color-brand) 45%,
@@ -176,58 +244,58 @@ header nav a:hover {
 
 :is(.analytics-frame, .analytics-panel, .mobile-card-table)
   a:not(.card-link):hover {
-  color: var(--color-brand);
+  color: var(--ui-brand-link);
   text-decoration-color: currentColor;
 }
 
 .entity-link:hover .entity-title {
-  color: var(--color-brand);
+  color: var(--ui-brand-link);
   text-decoration-color: currentColor;
 }
 
 .analytics-panel {
-  border: 1px solid #dbe3ec;
+  border: 1px solid var(--ui-surface-border);
   border-radius: var(--radius-surface);
-  background: rgb(255 255 255 / 90%);
+  background: color-mix(in srgb, var(--ui-surface) 90%, transparent);
   box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
   padding: 1rem;
 }
 
 .analytics-frame {
   overflow: hidden;
-  border: 1px solid #dbe3ec;
+  border: 1px solid var(--ui-surface-border);
   border-radius: var(--radius-surface);
-  background: white;
+  background: var(--ui-surface);
   box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
 }
 
 /* Data tables share one surface and interaction language across the app. */
 .mobile-card-table {
   overflow-x: auto;
-  border: 1px solid #dbe3ec;
+  border: 1px solid var(--ui-surface-border);
   border-radius: var(--radius-surface);
-  background: white;
+  background: var(--ui-surface);
   box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
 }
 
 .analytics-frame.mobile-card-table {
-  border: 1px solid #dbe3ec;
+  border: 1px solid var(--ui-surface-border);
 }
 
 .mobile-card-table table {
   border: 0;
   border-collapse: separate;
   border-spacing: 0;
-  background: white;
+  background: var(--ui-surface);
   font-size: 0.875rem;
 }
 
 .mobile-card-table tr {
-  border-color: #e2e8f0;
+  border-color: var(--ui-divider);
 }
 
 .mobile-card-table thead {
-  background: #f1f5f9;
+  background: var(--ui-surface-muted);
 }
 
 .mobile-card-table thead tr {
@@ -235,8 +303,8 @@ header nav a:hover {
 }
 
 .mobile-card-table th {
-  border-bottom: 1px solid #dbe3ec;
-  color: #475569;
+  border-bottom: 1px solid var(--ui-surface-border);
+  color: var(--ui-secondary);
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.065em;
@@ -264,8 +332,8 @@ header nav a:hover {
   z-index: 60;
   inset: 0.5rem auto auto 0.5rem;
   padding: 0.5rem 0.75rem;
-  background: white;
-  color: #0f172a;
+  background: var(--ui-surface);
+  color: var(--ui-foreground);
   transform: translateY(calc(-100% - 0.5rem));
 }
 
@@ -309,8 +377,8 @@ header nav a:hover {
   flex: none;
   align-self: stretch;
   margin-inline: -1rem;
-  border-block: 1px solid #e2e8f0;
-  background: rgb(255 255 255 / 95%);
+  border-block: 1px solid var(--ui-divider);
+  background: color-mix(in srgb, var(--ui-surface) 95%, transparent);
   box-shadow: 0 2px 6px rgb(15 23 42 / 6%);
   backdrop-filter: blur(8px);
 }
@@ -332,7 +400,7 @@ header nav a:hover {
   flex: none;
   border-radius: var(--radius-control);
   padding: 0.45rem 0.75rem;
-  color: #475569;
+  color: var(--ui-secondary);
   font-size: 0.8125rem;
   font-weight: 600;
   text-decoration: none;
@@ -340,8 +408,8 @@ header nav a:hover {
 }
 
 .section-nav-link:hover {
-  background: var(--color-brand-soft);
-  color: var(--color-brand);
+  background: var(--ui-brand-soft);
+  color: var(--ui-brand-link);
 }
 
 .section-nav-link[aria-current="location"] {
@@ -349,18 +417,27 @@ header nav a:hover {
   color: white;
 }
 
-.back-to-top {
+:is(.back-to-top, .theme-toggle) {
   position: fixed;
   z-index: 45;
-  right: 1rem;
   bottom: 1rem;
   border-radius: 9999px;
-  background: #0f172a;
-  padding: 0.65rem 0.85rem;
+  border: 1px solid light-dark(transparent, var(--ui-surface-border));
+  background: light-dark(#0f172a, var(--ui-surface-muted));
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
   color: white;
-  font-size: 0.875rem;
-  font-weight: 700;
   box-shadow: 0 4px 14px rgb(15 23 42 / 25%);
+}
+
+.back-to-top {
+  right: 1rem;
+}
+
+.theme-toggle {
+  left: 1rem;
 }
 
 @media (min-width: 640px) {
@@ -368,7 +445,7 @@ header nav a:hover {
     top: 4rem;
     width: 100%;
     margin-inline: 0;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--ui-divider);
     border-radius: var(--radius-surface);
   }
 }
@@ -388,8 +465,8 @@ header nav a:hover {
 .route-loading-spinner {
   width: 1.25rem;
   height: 1.25rem;
-  border: 2px solid #cbd5e1;
-  border-top-color: var(--color-brand);
+  border: 2px solid var(--ui-divider);
+  border-top-color: var(--ui-brand-link);
   border-radius: 9999px;
   animation: route-loading-spin 700ms linear infinite;
 }
@@ -513,7 +590,7 @@ header nav a:hover {
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: var(--radius-surface);
-    background: white;
+    background: var(--ui-surface);
     box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
     padding: 0.25rem 0.75rem;
   }
@@ -528,7 +605,7 @@ header nav a:hover {
     right: 0;
     bottom: 0;
     width: 1.5rem;
-    background: linear-gradient(to right, transparent, rgb(255 255 255 / 90%));
+    background: linear-gradient(to right, transparent, color-mix(in srgb, var(--ui-surface) 90%, transparent));
     content: "";
     pointer-events: none;
   }
@@ -538,7 +615,7 @@ header nav a:hover {
     justify-content: flex-end;
     gap: 0.35rem;
     margin-bottom: 0.4rem;
-    color: #64748b;
+    color: var(--ui-secondary);
     font-size: 0.75rem;
     font-weight: 600;
   }
@@ -565,7 +642,7 @@ header nav a:hover {
 
   .table-card-label {
     display: block;
-    color: #475569;
+    color: var(--ui-secondary);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.025em;
@@ -633,7 +710,7 @@ header nav a:hover {
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: var(--radius-surface);
-    background: white;
+    background: var(--ui-surface);
     box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
     padding: 0.25rem 0.875rem;
   }
@@ -660,7 +737,7 @@ header nav a:hover {
 
   .table-card-label {
     display: block;
-    color: #475569;
+    color: var(--ui-secondary);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.025em;

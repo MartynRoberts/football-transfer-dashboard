@@ -101,19 +101,19 @@ export default async function PlayersByLetterPage({
         <div>
           <h1 id="player-letter-heading" className="page-title">Players: {letter}</h1>
 
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-secondary">
             {players.length.toLocaleString()}{" "}
             {players.length === 1 ? "player" : "players"}
           </p>
         </div>
 
         <div className="relative shrink-0 text-right">
-          <Link href="/players" className="text-sm font-medium text-brand hover:underline">
+          <Link href="/players" className="text-sm font-medium text-brand-link hover:underline">
             All letters
           </Link>
           <a
             href={"#" + PLAYER_LIST_ID}
-            className="sr-only text-sm font-medium text-brand focus:not-sr-only focus:absolute focus:top-full focus:right-0 focus:mt-1 focus:w-max focus:whitespace-nowrap"
+            className="sr-only text-sm font-medium text-brand-link focus:not-sr-only focus:absolute focus:top-full focus:right-0 focus:mt-1 focus:w-max focus:whitespace-nowrap"
           >
             Skip to player list
           </a>
@@ -124,7 +124,7 @@ export default async function PlayersByLetterPage({
 
       <PlayerList>
         {players.length === 0 ? (
-          <p className="text-slate-600">No players found for {letter}.</p>
+          <p className="text-secondary">No players found for {letter}.</p>
         ) : (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {players.map((player, index) => (
@@ -142,10 +142,10 @@ export default async function PlayersByLetterPage({
                     <ClubName
                       club={player.currentClub}
                       size={18}
-                      className="mt-1 text-sm text-slate-600"
+                      className="mt-1 text-sm text-secondary"
                     />
                   ) : (
-                    <p className="text-sm text-slate-600">No current club</p>
+                    <p className="text-sm text-secondary">No current club</p>
                   )}
                 </div>
                 <PlayerCardImage
@@ -168,7 +168,7 @@ function AlphabetNav({ activeLetter }: { activeLetter: string }) {
   return (
     <nav
       aria-label="Player surname index"
-      className="sticky top-16 z-40 -mx-4 overflow-x-auto border-y bg-white/95 px-4 py-3 shadow-sm backdrop-blur"
+      className="sticky top-16 z-40 -mx-4 overflow-x-auto border-y border-divider bg-surface/95 px-4 py-3 shadow-sm backdrop-blur"
     >
       <div className="flex min-w-max gap-1">
         {PLAYER_ALPHABET.map((letter) => {
@@ -183,7 +183,7 @@ function AlphabetNav({ activeLetter }: { activeLetter: string }) {
                 "flex h-8 w-8 items-center justify-center rounded text-sm font-semibold transition",
                 isActive
                   ? "bg-brand text-white"
-                  : "text-slate-700 hover:bg-brand-soft hover:text-brand",
+                  : "text-secondary-strong hover:bg-brand-soft hover:text-brand-link",
               ].join(" ")}
             >
               {letter}

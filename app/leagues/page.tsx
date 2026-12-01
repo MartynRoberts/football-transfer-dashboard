@@ -62,7 +62,7 @@ export default async function LeaguesPage() {
                   imageSize={64}
                   headingLevel={2}
                 />
-                <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                <span className="rounded-full bg-surface-muted px-2.5 py-1 text-xs font-medium text-secondary">
                   {league._count.clubs} Clubs
                 </span>
               </div>
