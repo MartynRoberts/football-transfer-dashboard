@@ -6,7 +6,11 @@ import {
   getUniqueStatScopes,
   type ComparisonPlayerPerformance,
 } from "@/lib/players/player-statistics";
-import { playerPageInclude, type PlayerPageData } from "@/lib/players/types";
+import {
+  playerPageInclude,
+  type PlayerPageData,
+  type PlayerWithPageRelations,
+} from "@/lib/players/types";
 import { TOP_FIVE_LEAGUE_IDS } from "@/lib/sync/scope";
 
 export async function getPlayerPageData(
@@ -38,6 +42,12 @@ export async function getPlayerPageData(
       clubName: history.clubName,
     }));
 
+  return { player, secondaryPositions, marketValueChartData };
+}
+
+export async function getPlayerSeasonPerformances(
+  player: PlayerWithPageRelations,
+) {
   const currentClubTransfermarktId =
     player.currentClub?.transfermarktId ?? null;
 
@@ -47,9 +57,13 @@ export async function getPlayerPageData(
 
   const scopes = getUniqueStatScopes(currentClubStats);
 
-  const teamStats =
+  const relevantSeasons = Array.from(
+    new Set(currentClubStats.map((stat) => stat.season)),
+  );
+
+  const [teamStats, comparisonPlayers] = await Promise.all([
     scopes.length > 0
-      ? await prisma.playerStat.findMany({
+      ? prisma.playerStat.findMany({
           where: {
             OR: scopes,
           },
@@ -60,15 +74,9 @@ export async function getPlayerPageData(
             goals: true,
           },
         })
-      : [];
-
-  const relevantSeasons = Array.from(
-    new Set(currentClubStats.map((stat) => stat.season)),
-  );
-
-  const comparisonPlayers =
+      : [],
     player.position && relevantSeasons.length > 0
-      ? await prisma.player.findMany({
+      ? prisma.player.findMany({
           where: {
             position: player.position,
 
@@ -113,7 +121,8 @@ export async function getPlayerPageData(
             },
           },
         })
-      : [];
+      : [],
+  ]);
 
   const comparisonPerformances: ComparisonPlayerPerformance[] =
     comparisonPlayers.flatMap((comparisonPlayer) => {
@@ -153,7 +162,7 @@ export async function getPlayerPageData(
       return Object.values(totalsBySeason);
     });
 
-  const seasonPerformances = buildSeasonPerformances(
+  return buildSeasonPerformances(
     currentClubStats,
     teamStats,
     {
@@ -163,11 +172,4 @@ export async function getPlayerPageData(
       comparisonPerformances,
     },
   );
-
-  return {
-    player,
-    secondaryPositions,
-    marketValueChartData,
-    seasonPerformances,
-  };
 }

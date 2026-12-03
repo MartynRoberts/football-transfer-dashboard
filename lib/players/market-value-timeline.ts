@@ -28,3 +28,17 @@ export function buildMarketValueTimeline(data: MarketValuePoint[]) {
     ] as [number, number],
   };
 }
+
+export type MarketValueTimeline = NonNullable<
+  ReturnType<typeof buildMarketValueTimeline>
+>;
+
+const marketValueMonth = new Intl.DateTimeFormat("en-GB", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+export function formatMarketValueMonth(timestamp: number): string {
+  return marketValueMonth.format(timestamp);
+}

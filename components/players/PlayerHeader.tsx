@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import PlayerCardImage from "@/components/players/PlayerCardImage";
 import type { PlayerWithPageRelations } from "@/lib/players/types";
@@ -7,7 +8,6 @@ import ClubIdentity from "@/components/clubs/ClubIdentity";
 import PlayerProfileCards from "@/components/players/PlayerProfileCards";
 import HeightPercentiles from "./HeightPercentiles";
 import { formatContractTimeRemaining } from "@/lib/players/contract-duration";
-import "flag-icons/css/flag-icons.min.css";
 
 interface PlayerHeaderProps {
   player: PlayerWithPageRelations;
@@ -40,10 +40,14 @@ export default function PlayerHeader({
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-base sm:text-lg">
               {nationalityCode && (
-                <span
-                  className={`fi fi-${nationalityCode}`}
-                  role="img"
-                  aria-label={`${player.nationality} flag`}
+                <Image
+                  src={`/images/flags/${nationalityCode}.svg`}
+                  alt={`${player.nationality} flag`}
+                  width={21}
+                  height={16}
+                  unoptimized
+                  loading="eager"
+                  className="h-[0.75em] w-[1em] shrink-0"
                 />
               )}
 
