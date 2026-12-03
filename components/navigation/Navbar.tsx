@@ -10,6 +10,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           href="/"
+          prefetch={false}
           className="
             flex
             items-center
@@ -37,7 +38,7 @@ export default function Navbar() {
 
         {/* Desktop nav */}
         <nav aria-label="Primary" className="hidden lg:flex items-center gap-6 text-sm font-medium">
-          <Link href="/" className="white hover:text-white hover:underline">
+          <Link href="/" prefetch={false} className="white hover:text-white hover:underline">
             Home
           </Link>
 

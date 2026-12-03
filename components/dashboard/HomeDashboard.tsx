@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { Suspense } from "react";
 import TransferHistory from "@/components/players/TransferHistory";
 import BestValueTransfers from "@/components/transfers/BestValueTransfers";
@@ -10,6 +10,27 @@ import { getHomePageData } from "@/lib/dashboard/get-home-page-data";
 import { TRANSFER_SEASON } from "@/lib/sync/scope";
 import SectionNav from "@/components/navigation/SectionNav";
 
+const heroImageProps = {
+  alt: "",
+  fill: true,
+  loading: "eager",
+  fetchPriority: "high",
+  className: "object-cover object-bottom",
+} as const;
+
+const { props: landscapeHero } = getImageProps({
+  ...heroImageProps,
+  src: "/hero.jpg",
+  sizes: "(max-width: 639px) 920px, (max-width: 1023px) 1060px, (max-width: 1152px) 1152px, 100vw",
+});
+
+const { props: portraitHero } = getImageProps({
+  ...heroImageProps,
+  src: "/hero-mobile.jpg",
+  // The 38rem-tall hero uses the full width of the 4:5 crop before clipping.
+  sizes: "30.4rem",
+});
+
 export default function HomeDashboard() {
   return (
     <main id="main-content" tabIndex={-1} className="page-stack">
@@ -17,15 +38,14 @@ export default function HomeDashboard() {
         id="overview"
         className="section-anchor relative overflow-hidden bg-slate-950 text-white"
       >
-        <Image
-          src="/hero.jpg"
-          alt=""
-          fill
-          sizes="(max-width: 639px) 920px, (max-width: 1023px) 1060px, (max-width: 1152px) 1152px, 100vw"
-          loading="eager"
-          fetchPriority="high"
-          className="object-cover object-bottom"
-        />
+        <picture>
+          <source
+            media="(max-width: 479px)"
+            srcSet={portraitHero.srcSet}
+            sizes={portraitHero.sizes}
+          />
+          <img {...landscapeHero} alt={landscapeHero.alt} />
+        </picture>
         <div className="absolute inset-0 bg-slate-950/60" aria-hidden="true" />
         <div className="relative mx-auto flex min-h-[38rem] max-w-5xl flex-col items-center justify-start px-4 pt-50 pb-56 text-center sm:min-h-[44rem] sm:px-6 sm:pt-60 sm:pb-64 lg:min-h-[48rem] lg:pt-64">
           <div className="mb-5 flex items-center justify-center gap-0 sm:mb-6">
@@ -81,6 +101,7 @@ async function HomeTransferAnalytics() {
           transfers={data.latestTransfers}
           title="Latest transfers"
           showPlayer
+          prefetch={false}
         />
       </div>
       <div

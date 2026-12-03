@@ -36,6 +36,7 @@ interface TransferHistoryProps {
   transfers: TransferHistoryItem[];
   title?: string;
   showPlayer?: boolean;
+  prefetch?: boolean;
   emptyMessage?: string;
 }
 
@@ -43,6 +44,7 @@ export default function TransferHistory({
   transfers,
   title = "Transfer History",
   showPlayer = false,
+  prefetch,
   emptyMessage = "No transfer history available.",
 }: TransferHistoryProps) {
   const headingId = useId();
@@ -88,6 +90,7 @@ export default function TransferHistory({
                       {transfer.player ? (
                         <Link
                           href={`/players/${transfer.player.slug}`}
+                          prefetch={prefetch}
                           className="text-brand-link font-medium hover:underline"
                         >
                           {transfer.player.name}
@@ -103,6 +106,7 @@ export default function TransferHistory({
                     {transfer.fromClub ? (
                       <Link
                         href={`/clubs/${transfer.fromClub.slug}`}
+                        prefetch={prefetch}
                         className="hover:underline"
                       >
                         <ClubName club={transfer.fromClub} />
@@ -117,6 +121,7 @@ export default function TransferHistory({
                     {transfer.toClub ? (
                       <Link
                         href={`/clubs/${transfer.toClub.slug}`}
+                        prefetch={prefetch}
                         className="hover:underline"
                       >
                         <ClubName club={transfer.toClub} />
