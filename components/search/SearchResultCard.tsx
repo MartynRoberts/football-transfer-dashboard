@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import ClubLogo from "@/components/clubs/ClubLogo";
+import EntityLogo from "@/components/ui/EntityLogo";
 import { LEAGUE_META } from "@/lib/data/leagues";
 
 export interface SearchResultCardData {
@@ -61,13 +62,10 @@ function ResultImage({
       ? LEAGUE_META[result.transfermarktId as keyof typeof LEAGUE_META]
       : null;
     return meta?.logo ? (
-      <Image
+      <EntityLogo
         src={meta.logo}
         alt={`${result.name} logo`}
-        width={size}
-        height={size}
-        style={{ width: size, height: size }}
-        className="shrink-0 object-contain"
+        size={size}
       />
     ) : null;
   }

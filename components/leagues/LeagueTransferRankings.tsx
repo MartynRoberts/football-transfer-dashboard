@@ -44,7 +44,7 @@ export default function LeagueTransferRankings({
                   </td>
                   <td role="cell" className="p-3">
                     <span className="table-card-label" aria-hidden="true">League</span>
-                    <LeagueIdentity league={league} link />
+                    <LeagueIdentity league={league} link imageSize={24} />
                   </td>
                   <td role="cell" className="p-3 text-right font-semibold">
                     <span className="table-card-label" aria-hidden="true">Spend</span>
@@ -89,7 +89,7 @@ export default function LeagueTransferRankings({
                   </td>
                   <td role="cell" className="p-3">
                     <span className="table-card-label" aria-hidden="true">League</span>
-                    <LeagueIdentity league={league} link />
+                    <LeagueIdentity league={league} link imageSize={24} />
                   </td>
                   <td role="cell"
                     data-label="Efficiency"

@@ -4,7 +4,9 @@ import PlayerCardImage from "@/components/players/PlayerCardImage";
 import type { PlayerWithPageRelations } from "@/lib/players/types";
 import { getNationalityCode } from "@/lib/players/nationality-code";
 import PlayerPositionsPitch from "@/components/players/PlayerPositionsPitch";
+import ClubLogo from "@/components/clubs/ClubLogo";
 import ClubIdentity from "@/components/clubs/ClubIdentity";
+import EntityLinkRow from "@/components/ui/EntityLinkRow";
 import PlayerProfileCards from "@/components/players/PlayerProfileCards";
 import HeightPercentiles from "./HeightPercentiles";
 import { formatContractTimeRemaining } from "@/lib/players/contract-duration";
@@ -22,12 +24,13 @@ export default function PlayerHeader({
 }: PlayerHeaderProps) {
   const nationalityCode = getNationalityCode(player.nationality);
   const age = player.dateOfBirth ? calculateAge(player.dateOfBirth) : null;
+  const club = player.currentClub;
 
   return (
     <div className="contents">
       <section
         id="overview"
-        className="section-anchor flex w-full flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+        className="section-anchor flex w-full flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
       >
         <div className="flex min-w-0 min-h-28 items-stretch gap-4 sm:gap-6">
           <PlayerCardImage
@@ -72,14 +75,26 @@ export default function PlayerHeader({
           </div>
         </div>
 
-        <div className="min-w-0 border-t border-divider pt-4 sm:border-t-0 sm:pt-0 [&_h1]:text-xl [&_h1]:leading-tight [&_h1]:break-words sm:[&_h1]:text-3xl">
-          {player.currentClub ? (
+        <div className="min-w-0 border-t border-divider pt-4 sm:hidden">
+          {club ? (
+            <EntityLinkRow
+              href={`/clubs/${club.slug}`}
+              label="Current club"
+              name={club.name}
+              logo={<ClubLogo url={club.logoUrl} name={club.name} size={40} />}
+            />
+          ) : (
+            <p className="text-sm text-secondary">No current club</p>
+          )}
+        </div>
+
+        <div className="hidden min-w-0 sm:block sm:[&_h1]:text-3xl sm:[&_h1]:leading-tight sm:[&_h1]:break-words">
+          {club ? (
             <ClubIdentity
-              club={player.currentClub}
-              link={true}
+              club={club}
+              link
               showLeague={false}
-              playerProfile={false}
-              h1={true}
+              h1
             />
           ) : (
             "-"

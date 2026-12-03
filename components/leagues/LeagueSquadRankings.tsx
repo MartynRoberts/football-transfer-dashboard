@@ -58,7 +58,7 @@ function SquadTable({
             className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-divider p-4 last:border-b-0"
           >
             <span className="font-semibold text-secondary">{index + 1}</span>
-            <LeagueIdentity league={league} link />
+            <LeagueIdentity league={league} link imageSize={24} />
             <div className="text-right">
               <p className="font-semibold">{value(league)}</p>
               <p className="text-xs text-secondary">
