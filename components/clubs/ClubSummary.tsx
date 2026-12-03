@@ -21,7 +21,7 @@ export default function ClubSummary({
     <div className="contents">
       <section
         id="overview"
-        className="section-anchor flex min-w-0 flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+        className="section-anchor flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
       >
         <div className="min-w-0 [&_h1]:text-2xl [&_h1]:leading-tight [&_h1]:break-words sm:[&_h1]:text-3xl">
           <ClubIdentity
@@ -34,9 +34,14 @@ export default function ClubSummary({
         </div>
 
         {club.league && (
-          <div className="min-w-0 border-t border-divider pt-4 sm:border-t-0 sm:pt-0">
-            <LeagueIdentity league={club.league} link />
-          </div>
+          <>
+            <div className="min-w-0 border-t border-divider pt-4 sm:hidden">
+              <LeagueIdentity league={club.league} linkLabel="League" imageSize={40} />
+            </div>
+            <div className="hidden min-w-0 sm:block">
+              <LeagueIdentity league={club.league} link />
+            </div>
+          </>
         )}
       </section>
 

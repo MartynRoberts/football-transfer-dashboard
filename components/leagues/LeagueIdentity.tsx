@@ -1,5 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
+import EntityLinkRow from "@/components/ui/EntityLinkRow";
+import EntityLogo from "@/components/ui/EntityLogo";
 import { LEAGUE_META } from "@/lib/data/leagues";
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
   };
 
   link?: boolean;
+  linkLabel?: string;
   h1?: boolean;
   country?: boolean;
   imagePreload?: boolean;
@@ -21,6 +23,7 @@ interface Props {
 export default function LeagueIdentity({
   league,
   link = false,
+  linkLabel,
   h1 = false,
   country = false,
   imagePreload = false,
@@ -38,20 +41,29 @@ export default function LeagueIdentity({
   if (imageSize) {
     width = imageSize;
   }
+  const logo = meta?.logo ? (
+    <EntityLogo
+      src={meta.logo}
+      alt={`${league.name} logo`}
+      size={width}
+      preload={imagePreload}
+    />
+  ) : null;
+
+  if (linkLabel) {
+    return (
+      <EntityLinkRow
+        href={`/leagues/${league.slug}`}
+        label={linkLabel}
+        name={league.name}
+        logo={logo}
+      />
+    );
+  }
+
   const content = (
     <div className="flex items-center gap-4">
-      {meta?.logo && (
-        <Image
-          src={meta.logo}
-          alt={`${league.name} logo`}
-          width={width}
-          height={width}
-          preload={imagePreload}
-          fetchPriority={imagePreload ? "high" : "auto"}
-          style={{ width, height: width }}
-          className="shrink-0 object-contain"
-        />
-      )}
+      {logo}
 
       {link ? (
         <span className="entity-title font-medium">{league.name}</span>

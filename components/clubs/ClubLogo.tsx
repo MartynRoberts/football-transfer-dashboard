@@ -1,4 +1,4 @@
-import Image from "next/image";
+import EntityLogo from "@/components/ui/EntityLogo";
 import { getClubLogoUrl } from "@/lib/images/club-logo-url";
 
 export default function ClubLogo({
@@ -14,22 +14,12 @@ export default function ClubLogo({
 }) {
   if (!url) return null;
 
-  const padding = Math.max(3, Math.round(size / 8));
-
   return (
-    <span
-      className="club-logo relative box-content inline-flex shrink-0 items-center justify-center"
-      style={{ width: size, height: size, padding }}
-    >
-      <Image
-        src={getClubLogoUrl(url)}
-        alt={`${name} badge`}
-        width={size}
-        height={size}
-        preload={preload}
-        fetchPriority={preload ? "high" : "auto"}
-        className="size-full object-contain"
-      />
-    </span>
+    <EntityLogo
+      src={getClubLogoUrl(url)}
+      alt={`${name} badge`}
+      size={size}
+      preload={preload}
+    />
   );
 }

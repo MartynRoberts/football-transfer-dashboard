@@ -50,9 +50,9 @@ describe("SearchResultCard", () => {
         }}
       />,
     );
-    expect(screen.getByRole("img", { name: "Premier League logo" })).toHaveAttribute(
-      "src",
-      "/leagues/premier-league.png",
-    );
+    const logo = screen.getByRole("img", { name: "Premier League logo" });
+    expect(logo).toHaveAttribute("src", "/leagues/premier-league.png");
+    expect(logo.parentElement).toHaveClass("entity-logo");
+    expect(logo.parentElement).toHaveStyle({ padding: "7px" });
   });
 });
