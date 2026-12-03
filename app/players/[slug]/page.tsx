@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense, type ReactNode } from "react";
 
 import AppearanceMetrics from "@/components/players/AppearanceMetrics";
 import GoalsAndAssists from "@/components/players/GoalsAndAssists";
@@ -9,7 +10,11 @@ import PlayerHeader from "@/components/players/PlayerHeader";
 import TransferHistory from "@/components/players/TransferHistory";
 import SectionNav from "@/components/navigation/SectionNav";
 import PlayerDiscipline from "@/components/players/PlayerDiscipline";
-import { getPlayerPageData } from "@/lib/players/get-player-page-data";
+import {
+  getPlayerPageData,
+  getPlayerSeasonPerformances,
+} from "@/lib/players/get-player-page-data";
+import type { SeasonPerformance } from "@/lib/players/types";
 import { prisma } from "@/lib/prisma";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
@@ -51,6 +56,16 @@ export async function generateMetadata({
   });
 }
 
+async function PlayerSeasonSection({
+  seasons,
+  children,
+}: {
+  seasons: Promise<SeasonPerformance[]>;
+  children: (seasons: SeasonPerformance[]) => ReactNode;
+}) {
+  return children(await seasons);
+}
+
 export default async function PlayerPage({ params }: PlayerPageProps) {
   const { slug } = await params;
   const data = await getPlayerPageData(slug);
@@ -60,6 +75,7 @@ export default async function PlayerPage({ params }: PlayerPageProps) {
   }
 
   const { player } = data;
+  const seasonPerformances = getPlayerSeasonPerformances(player);
   const sectionNav = (
     <SectionNav
       items={[
@@ -96,10 +112,20 @@ export default async function PlayerPage({ params }: PlayerPageProps) {
         </div>
       )}
       <div id="performance" className="section-anchor defer-offscreen">
-        <GoalsAndAssists seasons={data.seasonPerformances} />
+        <Suspense
+          fallback={<h2 className="section-title">Goals and Assists</h2>}
+        >
+          <PlayerSeasonSection seasons={seasonPerformances}>
+            {(seasons) => <GoalsAndAssists seasons={seasons} />}
+          </PlayerSeasonSection>
+        </Suspense>
       </div>
       <div id="discipline" className="section-anchor defer-offscreen">
-        <PlayerDiscipline seasons={data.seasonPerformances} />
+        <Suspense fallback={<h2 className="section-title">Discipline</h2>}>
+          <PlayerSeasonSection seasons={seasonPerformances}>
+            {(seasons) => <PlayerDiscipline seasons={seasons} />}
+          </PlayerSeasonSection>
+        </Suspense>
       </div>
       <div id="injuries" className="section-anchor defer-offscreen">
         <InjuryHistory injuries={player.injuries} metric={player.metric} />
