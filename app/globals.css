@@ -353,6 +353,11 @@ header nav a:hover {
   scroll-margin-top: 7.5rem;
 }
 
+.club-logo {
+  border-radius: 20%;
+  background-color: light-dark(transparent, #e2e8f0);
+}
+
 /* Skip layout and paint work for dashboard sections until they approach the
    viewport. The intrinsic size keeps the scrollbar stable while they are
    skipped, avoiding a layout shift when their real contents are revealed. */
