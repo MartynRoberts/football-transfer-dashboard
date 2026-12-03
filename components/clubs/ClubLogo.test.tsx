@@ -22,5 +22,11 @@ describe("ClubLogo", () => {
     );
     expect(image).toHaveAttribute("width", "24");
     expect(image).toHaveAttribute("height", "24");
+    expect(image.parentElement).toHaveClass("box-content");
+    expect(image.parentElement).toHaveStyle({
+      width: "24px",
+      height: "24px",
+      padding: "3px",
+    });
   });
 });

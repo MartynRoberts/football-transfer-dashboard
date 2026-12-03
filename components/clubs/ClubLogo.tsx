@@ -14,10 +14,12 @@ export default function ClubLogo({
 }) {
   if (!url) return null;
 
+  const padding = Math.max(3, Math.round(size / 8));
+
   return (
     <span
-      className="relative inline-flex shrink-0 items-center justify-center"
-      style={{ width: size, height: size }}
+      className="club-logo relative box-content inline-flex shrink-0 items-center justify-center"
+      style={{ width: size, height: size, padding }}
     >
       <Image
         src={getClubLogoUrl(url)}
