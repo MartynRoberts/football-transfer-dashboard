@@ -1,4 +1,4 @@
-import { fetchFromApi } from "./lib/sync/api";
+import { fetchFromApi } from "@/lib/sync/api";
 
 async function main() {
   const data = await fetchFromApi("/players/226049/transfers");

@@ -1,6 +1,6 @@
 import type { Preview } from "@storybook/nextjs-vite";
 import { useLayoutEffect, type ReactNode } from "react";
-import "../app/globals.css";
+import "@/app/globals.css";
 
 function PreviewTheme({ theme, children }: { theme: string; children: ReactNode }) {
   useLayoutEffect(() => {

@@ -1,5 +1,5 @@
-import { prisma } from "../lib/prisma";
-import { getPositionGroup } from "../lib/sync/helpers/position-group";
+import { prisma } from "@/lib/prisma";
+import { getPositionGroup } from "@/lib/sync/helpers/position-group";
 
 async function main() {
   const players = await prisma.player.findMany({

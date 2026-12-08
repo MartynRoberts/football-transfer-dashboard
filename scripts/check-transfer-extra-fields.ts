@@ -1,7 +1,8 @@
-import { fetchFromApi } from "../lib/sync/api";
+import { fetchFromApi } from "@/lib/sync/api";
 
 async function main() {
-  const data = await fetchFromApi<any>("/players/226049/transfers");
+  const data = await fetchFromApi<{ transfers: Record<string, unknown>[] }>("/players/226049/transfers");
+  if (!data) throw new Error("Could not fetch player transfers");
 
   for (const t of data.transfers) {
     console.log({

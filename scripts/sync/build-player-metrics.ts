@@ -1,5 +1,5 @@
-import { prisma } from "../../lib/prisma";
-import { TOP_FIVE_LEAGUE_IDS, CURRENT_SEASON } from "../../lib/sync/scope";
+import { prisma } from "@/lib/prisma";
+import { TOP_FIVE_LEAGUE_IDS, CURRENT_SEASON } from "@/lib/sync/scope";
 import { syncPlayerMetrics } from "../../scripts/sync/player-metrics";
 
 const PREMIER_LEAGUE_TRANSFERMARKT_ID = "GB1";

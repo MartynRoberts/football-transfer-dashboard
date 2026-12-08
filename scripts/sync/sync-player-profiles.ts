@@ -1,8 +1,8 @@
-import { prisma } from "../../lib/prisma";
-import { normalizeRemoteImageUrl } from "../../lib/images/normalize-remote-image-url";
-import { ApiHttpError, fetchFromApi } from "../../lib/sync/api";
-import { getPositionGroup } from "../../lib/sync/helpers/position-group";
-import { TOP_FIVE_LEAGUE_IDS } from "../../lib/sync/scope";
+import { prisma } from "@/lib/prisma";
+import { normalizeRemoteImageUrl } from "@/lib/images/normalize-remote-image-url";
+import { ApiHttpError, fetchFromApi } from "@/lib/sync/api";
+import { getPositionGroup } from "@/lib/sync/helpers/position-group";
+import { TOP_FIVE_LEAGUE_IDS } from "@/lib/sync/scope";
 import type { Prisma } from "@prisma/client";
 
 interface PlayerProfileResponse {

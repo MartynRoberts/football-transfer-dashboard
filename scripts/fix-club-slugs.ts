@@ -1,5 +1,5 @@
-import { prisma } from "../lib/prisma";
-import slugify from "../lib/sync/helpers/slugify";
+import { prisma } from "@/lib/prisma";
+import slugify from "@/lib/sync/helpers/slugify";
 
 async function main() {
   const clubs = await prisma.club.findMany();

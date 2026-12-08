@@ -8,15 +8,15 @@ const config: Config = {
   coverageProvider: "v8",
   coverageThreshold: {
     global: { branches: 60, functions: 55, lines: 60, statements: 60 },
-    "./lib/transfers/**/*.ts": {
+    "./src/features/transfers/{lib,utils}/**/*.ts": {
       branches: 90,
       functions: 90,
       lines: 90,
       statements: 90,
     },
   },
-  moduleNameMapper: { "^@/(.*)$": "<rootDir>/$1" },
-  setupFilesAfterEnv: ["<rootDir>/test/setup.tsx"],
+  moduleNameMapper: { "^@/(.*)$": "<rootDir>/src/$1" },
+  setupFilesAfterEnv: ["<rootDir>/src/testing/setup.tsx"],
   testEnvironment: "jsdom",
   testPathIgnorePatterns: ["<rootDir>/.next/", "<rootDir>/node_modules/"],
 };
