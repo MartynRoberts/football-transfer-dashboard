@@ -1,5 +1,10 @@
 # Data sync guide
 
+The `scripts/sync/` commands call the data ingestion pipeline in `src/lib/sync/`.
+The pipeline shares the Prisma client in `src/lib/prisma.ts` with the app's
+server-side queries. Run the scripts from the repository root so `tsx` resolves
+the `@/` alias to `src/`.
+
 ## Prerequisites
 
 The database schema must be current and these environment variables must be
@@ -30,7 +35,7 @@ subsequent player imports require the player's current club to belong to one
 of those five leagues. Reserve teams, youth teams, former players, and clubs
 created only as historical transfer references are therefore not enriched.
 
-The IDs are defined once in `lib/sync/scope.ts`. Change that list if the
+The IDs are defined in `src/config/leagues.ts`. Change that list if the
 supported competition scope changes.
 
 ## Recommended order
@@ -101,7 +106,7 @@ npm run sync:squads -- --force
 ```
 
 Squads and player metrics use the shared `CURRENT_SEASON` value in
-`lib/sync/scope.ts`. It switches from 25/26 to 26/27 on 21 August 2026.
+`src/config/seasons.ts`. It switches from 25/26 to 26/27 on 21 August 2026.
 Transfer views use the separate `TRANSFER_SEASON`, which can move to the new
 season as soon as its transfer window opens. Metrics also accept an explicit
 season override:

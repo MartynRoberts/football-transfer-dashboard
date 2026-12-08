@@ -1,6 +1,6 @@
-import { prisma } from "../../lib/prisma";
-import { syncClubProfile } from "../../lib/sync/clubs";
-import { TOP_FIVE_LEAGUE_IDS } from "../../lib/sync/scope";
+import { prisma } from "@/lib/prisma";
+import { syncClubProfile } from "@/lib/sync/clubs";
+import { TOP_FIVE_LEAGUE_IDS } from "@/lib/sync/scope";
 
 export async function syncClubProfiles() {
   console.log("🛡 Syncing club profiles...");

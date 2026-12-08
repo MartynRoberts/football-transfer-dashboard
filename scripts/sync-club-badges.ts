@@ -1,5 +1,5 @@
-import { prisma } from "../lib/prisma";
-import { syncClubProfile } from "../lib/sync/clubs";
+import { prisma } from "@/lib/prisma";
+import { syncClubProfile } from "@/lib/sync/clubs";
 
 async function main() {
   const clubs = await prisma.club.findMany({

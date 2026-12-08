@@ -1,9 +1,9 @@
-import { prisma } from "../../lib/prisma";
-import { assertApiIsReachable, fetchFromApi } from "../../lib/sync/api";
+import { prisma } from "@/lib/prisma";
+import { assertApiIsReachable, fetchFromApi } from "@/lib/sync/api";
 import {
   getTopFiveFirstTeamClubIds,
   TOP_FIVE_LEAGUE_IDS,
-} from "../../lib/sync/scope";
+} from "@/lib/sync/scope";
 
 interface PlayerStatsResponse {
   updatedAt?: string;

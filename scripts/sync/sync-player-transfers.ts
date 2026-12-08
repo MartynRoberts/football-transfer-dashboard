@@ -1,6 +1,6 @@
-import { prisma } from "../../lib/prisma";
-import { syncPlayerTransfers } from "../../lib/sync/transfers";
-import { TOP_FIVE_LEAGUE_IDS } from "../../lib/sync/scope";
+import { prisma } from "@/lib/prisma";
+import { syncPlayerTransfers } from "@/lib/sync/transfers";
+import { TOP_FIVE_LEAGUE_IDS } from "@/lib/sync/scope";
 
 function getLimit(): number | undefined {
   const argument = process.argv.find((value) => value.startsWith("--limit="));

@@ -14,7 +14,7 @@ deterministic unit tests.
 - **next/jest** applies the project's Next.js and TypeScript configuration.
 
 Configuration is defined in `jest.config.ts`. Shared test setup and mocks are
-defined in `test/setup.tsx`.
+defined in `src/testing/setup.tsx`.
 
 ## Commands
 
@@ -45,6 +45,7 @@ Before submitting a change, run the full verification set:
 npm test
 npm run test:coverage
 npm run lint
+npx next typegen
 npx tsc --noEmit
 ```
 
@@ -54,17 +55,20 @@ Tests are colocated with the code they cover and use the `.test.ts` or
 `.test.tsx` suffix:
 
 ```text
-app/
-  leagues/page.test.tsx
-components/
-  clubs/ClubLogo.test.tsx
-  navigation/SectionNav.test.tsx
-  players/TransferHistory.test.tsx
-lib/
-  dashboard/get-home-page-data.test.ts
-  transfers/formatters.test.ts
-test/
-  setup.tsx
+src/
+  app/
+    leagues/page.test.tsx
+  components/
+    navigation/SectionNav.test.tsx
+  features/
+    clubs/components/ClubLogo.test.tsx
+    dashboard/api/get-home-page-data.test.ts
+    players/components/TransferHistory.test.tsx
+    transfers/utils/formatters.test.ts
+  testing/
+    business-rules.test.ts
+    search-api-mocks.ts
+    setup.tsx
 ```
 
 The suite is divided into several complementary layers.
@@ -104,7 +108,7 @@ under test, such as the hidden-to-visible club-logo transition.
 
 The section navigation suite verifies active links, smooth section scrolling,
 URL hashes, and the back-to-top control. Browser APIs that JSDOM does not
-implement are supplied by `test/setup.tsx`.
+implement are supplied by `src/testing/setup.tsx`.
 
 ### Data-access and page tests
 
@@ -124,7 +128,7 @@ screen-reader, colour-contrast, and responsive manual testing.
 
 ## Shared mocks
 
-`test/setup.tsx` contains project-wide mocks for:
+`src/testing/setup.tsx` contains project-wide mocks for:
 
 - `next/image`, rendered as a native image without forwarding Next.js-only
   properties;
@@ -170,7 +174,8 @@ component tree:
 | Branches | 60% |
 | Functions | 55% |
 
-Transfer business-rule modules have a stricter 90% threshold for every metric.
+The transfer business rules in `src/features/transfers/lib/` and
+`src/features/transfers/utils/` have a stricter 90% threshold for every metric.
 These calculations directly affect fees, ratings, labels, and seasons, so a
 higher standard is appropriate.
 
@@ -210,7 +215,7 @@ it("opens the navigation menu", async () => {
 
 ## Current suite
 
-The initial suite contains 46 tests across 14 suites. It covers the highest-risk
-behaviour identified during development, including UK dates, future-transfer
-filtering, transfer labels, market-value timelines, responsive card markup,
-sticky section navigation, failed club badges, and accessibility semantics.
+The suite covers UK dates, future-transfer filtering, transfer labels,
+market-value timelines, responsive card markup, sticky section navigation,
+failed club badges, and accessibility semantics. Search tests also check the
+suggestion API and results page against their separate query contracts.

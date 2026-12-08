@@ -1,5 +1,5 @@
-import { prisma } from "../../lib/prisma";
-import slugify from "../../lib/sync/helpers/slugify";
+import { prisma } from "@/lib/prisma";
+import slugify from "@/lib/sync/helpers/slugify";
 
 const LEAGUES = [
   {

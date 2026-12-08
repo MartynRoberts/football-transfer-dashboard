@@ -1,7 +1,7 @@
-import { prisma } from "../../lib/prisma";
-import { fetchFromApi } from "../../lib/sync/api";
-import slugify from "../../lib/sync/helpers/slugify";
-import { TOP_FIVE_LEAGUE_IDS } from "../../lib/sync/scope";
+import { prisma } from "@/lib/prisma";
+import { fetchFromApi } from "@/lib/sync/api";
+import slugify from "@/lib/sync/helpers/slugify";
+import { TOP_FIVE_LEAGUE_IDS } from "@/lib/sync/scope";
 
 interface LeagueClubsResponse {
   id: string;

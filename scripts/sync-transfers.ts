@@ -1,5 +1,5 @@
-import { prisma } from "../lib/prisma";
-import { syncPlayerTransfers } from "../lib/sync/transfers";
+import { prisma } from "@/lib/prisma";
+import { syncPlayerTransfers } from "@/lib/sync/transfers";
 
 async function main() {
   console.log("🚀 Starting Transfermarkt Sync Job...\n");

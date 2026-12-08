@@ -1,4 +1,4 @@
-import { prisma } from "./lib/prisma";
+import { prisma } from "@/lib/prisma";
 
 async function main() {
   const player = await prisma.player.findUnique({
