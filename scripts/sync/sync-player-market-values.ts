@@ -1,3 +1,4 @@
+import { runFeed } from "../run-feed";
 import { prisma } from "@/lib/prisma";
 import { syncPlayerMarketValue } from "@/lib/sync/market-values";
 import { TOP_FIVE_LEAGUE_IDS } from "@/lib/sync/scope";
@@ -80,7 +81,7 @@ async function main() {
   }
 }
 
-main()
+runFeed(main)
   .catch((error) => {
     console.error("Fatal market-value sync error:", error);
     process.exitCode = 1;

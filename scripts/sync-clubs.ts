@@ -1,3 +1,4 @@
+import { runFeed } from "./run-feed";
 import { prisma } from "@/lib/prisma";
 import { fetchFromApi } from "@/lib/sync/api";
 import slugify from "@/lib/sync/helpers/slugify";
@@ -108,10 +109,10 @@ async function syncLeagueClubs(
     console.log("\n✅ Club sync complete");
   }
 
-  main()
+  runFeed(main)
     .catch((error) => {
       console.error("❌ Club sync failed:", error);
-      process.exit(1);
+      process.exitCode = 1;
     })
     .finally(async () => {
       await prisma.$disconnect();

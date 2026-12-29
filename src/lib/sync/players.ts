@@ -94,7 +94,7 @@ export async function syncPlayerProfile(playerId: string, tmPlayerId: string) {
 
 const API_URL = process.env.TRANSFERMARKT_API_URL;
 
-export async function syncPlayers() {
+export async function syncPlayers(onSaved?: () => void) {
   const startedAt = new Date();
 
   const syncLog = await prisma.syncLog.create({
@@ -176,6 +176,7 @@ export async function syncPlayers() {
           },
         });
 
+        onSaved?.();
         if (existing) {
           updated++;
         } else {

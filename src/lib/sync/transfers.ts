@@ -31,6 +31,7 @@ function parseSeasonYears(seasonName: string): {
 export async function syncPlayerTransfers(
   playerId: string,
   tmPlayerId: string,
+  onTransferSaved?: () => void,
 ): Promise<boolean> {
   const data = await fetchFromApi<PlayerTransferResponse>(
     `/players/${tmPlayerId}/transfers`,
@@ -149,6 +150,7 @@ export async function syncPlayerTransfers(
         transferType: transfer.transferType ?? null,
       },
     });
+    onTransferSaved?.();
   }
 
   return true;

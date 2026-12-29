@@ -1,3 +1,4 @@
+import { runFeed } from "./run-feed";
 import { prisma } from "@/lib/prisma";
 
 async function main() {
@@ -6,6 +7,9 @@ async function main() {
   console.log(`Deleted ${result.count} transfers`);
 }
 
-main()
-  .catch(console.error)
+runFeed(main)
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  })
   .finally(() => prisma.$disconnect());

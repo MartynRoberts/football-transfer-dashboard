@@ -15,7 +15,7 @@ export const metadata = createPageMetadata({
   path: "/leagues",
 });
 
-export const revalidate = 60;
+export const revalidate = false;
 
 export default async function LeaguesPage() {
   const leagues = await getLeagueDirectory();

@@ -1,3 +1,4 @@
+import { runFeed } from "../run-feed";
 import { prisma } from "@/lib/prisma";
 import { fetchFromApi } from "@/lib/sync/api";
 import slugify from "@/lib/sync/helpers/slugify";
@@ -194,5 +195,5 @@ export async function syncSquads() {
 }
 
 if (require.main === module) {
-  syncSquads().finally(() => prisma.$disconnect());
+  runFeed(syncSquads).finally(() => prisma.$disconnect());
 }

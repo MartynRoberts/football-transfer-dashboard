@@ -1,3 +1,4 @@
+import { runFeed } from "./run-feed";
 import { prisma } from "@/lib/prisma";
 import slugify from "@/lib/sync/helpers/slugify";
 
@@ -28,10 +29,10 @@ async function main() {
   console.log("Slugs generated successfully!");
 }
 
-main()
+runFeed(main)
   .catch((e) => {
     console.error(e);
-    process.exit(1);
+    process.exitCode = 1;
   })
   .finally(async () => {
     await prisma.$disconnect();

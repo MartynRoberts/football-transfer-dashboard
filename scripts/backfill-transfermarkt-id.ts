@@ -1,3 +1,4 @@
+import { runFeed } from "./run-feed";
 import { prisma } from "@/lib/prisma";
 
 async function main() {
@@ -28,8 +29,11 @@ async function main() {
   console.log(`Updated ${updated} transfers`);
 }
 
-main()
-  .catch(console.error)
+runFeed(main)
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  })
   .finally(async () => {
     await prisma.$disconnect();
   });

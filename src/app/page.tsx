@@ -13,7 +13,7 @@ export const metadata = {
   title: { absolute: "Football Transfer Analytics | TransferDashboard" },
 };
 
-export const revalidate = 60;
+export const revalidate = false;
 
 export default function HomePage() {
   return <HomeDashboard />;

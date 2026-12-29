@@ -1,3 +1,4 @@
+import { CurrentAverageAge } from "./CurrentAverageAge";
 import Link from "next/link";
 import { Suspense } from "react";
 import ClubName from "@/features/clubs/components/ClubName";
@@ -103,7 +104,7 @@ export default async function LeagueDetailAnalytics({
           title="Squad ages ranked"
           description="Average age of players with a recorded date of birth"
           clubs={descending(withAge, (club) => club.averageAge)}
-          value={(club) => `${club.averageAge.toFixed(1)} years`}
+          value={(club) => <CurrentAverageAge age={club.averageAge} measuredAt={club.ageMeasuredAt} />}
           detail={(club) => `${club.playerCount} players`}
         />
       </div>
@@ -138,7 +139,7 @@ function ClubRanking<T extends ClubRow>({
   title: string;
   description: string;
   clubs: T[];
-  value: (club: T) => string;
+  value: (club: T) => React.ReactNode;
   detail: (club: T) => string;
 }) {
   return (

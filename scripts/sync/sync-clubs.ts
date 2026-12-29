@@ -1,3 +1,4 @@
+import { runFeed } from "../run-feed";
 import { prisma } from "@/lib/prisma";
 import { fetchFromApi } from "@/lib/sync/api";
 import slugify from "@/lib/sync/helpers/slugify";
@@ -65,7 +66,7 @@ export async function syncClubs() {
   console.log("\n✅ Clubs synced");
 }
 
-syncClubs()
+runFeed(syncClubs)
   .catch((error) => {
     console.error("Club sync failed:", error);
     process.exitCode = 1;

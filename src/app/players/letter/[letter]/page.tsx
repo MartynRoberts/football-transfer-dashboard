@@ -9,7 +9,7 @@ import { getPlayersByLetter } from "@/features/players/api/get-players-by-letter
 import { PLAYER_ALPHABET, PLAYER_LIST_ID } from "@/features/players/utils/player-list";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
-export const revalidate = 60;
+export const revalidate = false;
 
 interface PlayersByLetterPageProps {
   params: Promise<{

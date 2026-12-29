@@ -15,6 +15,13 @@ interface LeaguePageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Generate each detail page on its first visit.
+export const revalidate = false;
+
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: LeaguePageProps): Promise<Metadata> {

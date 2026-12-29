@@ -177,5 +177,5 @@ export async function getClubPageData(slug: string, now = new Date()) {
     (threeYearIncoming._sum.fee ?? 0) - (threeYearOutgoing._sum.fee ?? 0),
   );
 
-  return { club, currentSquadPlayers, currentNetSpend, threeYearNetSpend };
+  return { renderedAt: now.getTime(), club, currentSquadPlayers, currentNetSpend, threeYearNetSpend };
 }

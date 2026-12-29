@@ -22,6 +22,13 @@ interface PlayerPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Generate each detail page on its first visit.
+export const revalidate = false;
+
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: PlayerPageProps): Promise<Metadata> {
@@ -80,6 +87,7 @@ export default async function PlayerPage({ params }: PlayerPageProps) {
   return (
     <main id="main-content" tabIndex={-1} className="app-page page-stack min-w-0 overflow-x-clip">
       <PlayerHeader
+        renderedAt={data.renderedAt}
         player={player}
         secondaryPositions={data.secondaryPositions}
         navigation={sectionNav}

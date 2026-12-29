@@ -1,3 +1,4 @@
+import { runFeed } from "../run-feed";
 import { prisma } from "@/lib/prisma";
 import { normalizeRemoteImageUrl } from "@/lib/images/normalize-remote-image-url";
 import { ApiHttpError, fetchFromApi } from "@/lib/sync/api";
@@ -256,5 +257,5 @@ export async function syncPlayerProfiles() {
 }
 
 if (require.main === module) {
-  syncPlayerProfiles().finally(() => prisma.$disconnect());
+  runFeed(syncPlayerProfiles).finally(() => prisma.$disconnect());
 }

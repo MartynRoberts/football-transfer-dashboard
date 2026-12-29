@@ -1,3 +1,4 @@
+import { runFeed } from "./run-feed";
 import { prisma } from "@/lib/prisma";
 
 function splitPlayerName(name: string): {
@@ -66,7 +67,7 @@ async function main() {
   console.log(`Finished. Updated ${updated} players.`);
 }
 
-main()
+runFeed(main)
   .catch((error) => {
     console.error("Failed to backfill player names:", error);
 

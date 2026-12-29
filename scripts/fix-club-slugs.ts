@@ -1,3 +1,4 @@
+import { runFeed } from "./run-feed";
 import { prisma } from "@/lib/prisma";
 import slugify from "@/lib/sync/helpers/slugify";
 
@@ -20,6 +21,6 @@ async function main() {
   }
 }
 
-main()
+runFeed(main)
   .catch(console.error)
   .finally(() => prisma.$disconnect());

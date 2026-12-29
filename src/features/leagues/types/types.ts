@@ -15,6 +15,7 @@ export interface LeagueFinanceRow extends LeagueAnalyticsIdentity {
 
 export interface LeagueSquadRow extends LeagueAnalyticsIdentity {
   averageSquadValue: number;
+  ageMeasuredAt: number;
   averageAge: number | null;
   clubCount: number;
   playerCount: number;

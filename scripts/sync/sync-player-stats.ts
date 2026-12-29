@@ -1,3 +1,4 @@
+import { runFeed } from "../run-feed";
 import { prisma } from "@/lib/prisma";
 import { assertApiIsReachable, fetchFromApi } from "@/lib/sync/api";
 import {
@@ -417,7 +418,7 @@ Failed and retryable: ${failedCount}
 }
 
 if (require.main === module) {
-  syncPlayerStats()
+  runFeed(syncPlayerStats, "performance")
     .catch((error) => {
       console.error("Fatal player stats sync error:");
       console.error(error);

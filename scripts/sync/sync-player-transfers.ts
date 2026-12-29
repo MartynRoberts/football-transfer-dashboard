@@ -1,3 +1,4 @@
+import { runFeed } from "../run-feed";
 import { prisma } from "@/lib/prisma";
 import { syncPlayerTransfers } from "@/lib/sync/transfers";
 import { TOP_FIVE_LEAGUE_IDS } from "@/lib/sync/scope";
@@ -105,7 +106,7 @@ async function main() {
   }
 }
 
-main()
+runFeed(main)
   .catch((error) => {
     console.error("Fatal transfer sync error:", error);
     process.exitCode = 1;

@@ -1,3 +1,4 @@
+import { runFeed } from "./run-feed";
 import { prisma } from "@/lib/prisma";
 import { syncPlayerTransfers } from "@/lib/sync/transfers";
 
@@ -60,10 +61,10 @@ async function main() {
   console.log("=================================");
 }
 
-main()
+runFeed(main)
   .catch((e) => {
     console.error("Fatal error during sync process:", e);
-    process.exit(1);
+    process.exitCode = 1;
   })
   .finally(async () => {
     await prisma.$disconnect();

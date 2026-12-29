@@ -18,6 +18,13 @@ interface ClubPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Generate each detail page on its first visit.
+export const revalidate = false;
+
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: ClubPageProps): Promise<Metadata> {
@@ -98,7 +105,12 @@ export default async function ClubPage({ params }: ClubPageProps) {
         className="section-anchor defer-offscreen page-stack"
       >
         <SquadPositionCounts players={currentSquadPlayers} />
-        <SquadPyramids players={currentSquadPlayers} />
+        <SquadPyramids
+          renderedAt={data.renderedAt}
+          players={currentSquadPlayers.map(({ id, dateOfBirth, contract }) => ({
+            id, dateOfBirth, contract,
+          }))}
+        />
       </div>
       {club.leagueId && (
         <div id="availability" className="section-anchor defer-offscreen">

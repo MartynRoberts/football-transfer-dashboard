@@ -1,3 +1,4 @@
+import { runFeed } from "./run-feed";
 import { prisma } from "@/lib/prisma";
 import { getPositionGroup } from "@/lib/sync/helpers/position-group";
 
@@ -28,6 +29,6 @@ async function main() {
   }
 }
 
-main()
+runFeed(main)
   .catch(console.error)
   .finally(() => prisma.$disconnect());
