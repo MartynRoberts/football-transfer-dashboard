@@ -20,6 +20,23 @@ If using the local URL above, start the API in a separate terminal first. The
 sync commands perform a startup connectivity check and exit immediately when
 the configured API cannot be reached.
 
+## Refreshing cached pages after transfer writes
+
+The transfer sync API invalidates pages directly. For standalone transfer
+imports, cleanup, deletion and ID backfills, set a long random
+`TRANSFER_REVALIDATE_SECRET` on the deployed app and use the same value
+in the script environment. Set `TRANSFER_REVALIDATE_ORIGIN` on the script
+runner to the app origin that serves the database being updated, for example
+`https://football-transfer-dashboard.vercel.app`. Keep the secret out of
+version control and client-side variables.
+
+After a batch writes transfers, the script sends one authenticated POST to
+`/api/revalidate/transfers`. The next visit rebuilds the homepage, club
+and league directories, and each player, club or league detail page as needed.
+Without either variable the script warns and skips notification. The homepage
+and detail pages still revalidate on request after 24 hours. A failed
+notification does not roll back database writes.
+
 ## Import scope
 
 The pipeline is intentionally limited to the first-team squads of:

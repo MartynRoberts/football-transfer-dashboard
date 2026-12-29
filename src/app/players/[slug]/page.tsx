@@ -22,6 +22,13 @@ interface PlayerPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Generate each detail page on its first visit.
+export const revalidate = 86400;
+
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: PlayerPageProps): Promise<Metadata> {

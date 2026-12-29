@@ -1,3 +1,4 @@
+import { revalidateTransferPages } from "@/lib/revalidate-transfer-pages";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { syncPlayerTransfers } from "@/lib/sync/transfers";
@@ -22,6 +23,11 @@ export async function POST() {
     let successCount = 0;
     let failCount = 0;
 
+    let transfersSaved = false;
+    const markSaved = () => {
+      transfersSaved = true;
+    };
+
     for (const player of players) {
       // Skip players without a valid Transfermarkt ID
       if (!player.transfermarktId) {
@@ -31,7 +37,11 @@ export async function POST() {
       }
 
       try {
-        const ok = await syncPlayerTransfers(player.id, player.transfermarktId);
+        const ok = await syncPlayerTransfers(
+          player.id,
+          player.transfermarktId,
+          markSaved,
+        );
         if (ok) {
           successCount++;
         } else {
@@ -42,6 +52,8 @@ export async function POST() {
         console.error(`Error syncing ${player.name}:`, err);
       }
     }
+
+    if (transfersSaved) revalidateTransferPages();
 
     return NextResponse.json({
       message: "Sync finished",

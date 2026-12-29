@@ -1,3 +1,4 @@
+import { notifyTransferUpdate } from "./notify-transfer-update";
 import { prisma } from "@/lib/prisma";
 import { syncPlayerTransfers } from "@/lib/sync/transfers";
 
@@ -24,6 +25,11 @@ async function main() {
   let successCount = 0;
   let failCount = 0;
 
+  let transfersSaved = false;
+  const markSaved = () => {
+    transfersSaved = true;
+  };
+
   for (const player of players) {
     // Guard check for TypeScript strict null checking
     if (!player.transfermarktId) {
@@ -37,7 +43,11 @@ async function main() {
     );
 
     try {
-      const ok = await syncPlayerTransfers(player.id, player.transfermarktId);
+      const ok = await syncPlayerTransfers(
+        player.id,
+        player.transfermarktId,
+        markSaved,
+      );
       if (ok) {
         successCount++;
         console.log(`  ✓ Successfully synced ${player.name}`);
@@ -52,6 +62,8 @@ async function main() {
       console.error(`  ❌ Error syncing ${player.name}:`, err);
     }
   }
+
+  if (transfersSaved) await notifyTransferUpdate();
 
   console.log("\n=================================");
   console.log(`Sync finished!`);

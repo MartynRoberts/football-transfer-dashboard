@@ -1,3 +1,4 @@
+import { notifyTransferUpdate } from "../notify-transfer-update";
 import { prisma } from "@/lib/prisma";
 import { syncPlayerTransfers } from "@/lib/sync/transfers";
 import { TOP_FIVE_LEAGUE_IDS } from "@/lib/sync/scope";
@@ -64,6 +65,11 @@ async function main() {
   let succeeded = 0;
   let failed = 0;
 
+  let transfersSaved = false;
+  const markSaved = () => {
+    transfersSaved = true;
+  };
+
   for (const [index, player] of players.entries()) {
     const progress = `[${index + 1}/${players.length}]`;
 
@@ -77,7 +83,8 @@ async function main() {
 
     try {
       const synced = await withRetry(
-        () => syncPlayerTransfers(player.id, player.transfermarktId!),
+        () =>
+          syncPlayerTransfers(player.id, player.transfermarktId!, markSaved),
         3,
         2000,
       );
@@ -94,6 +101,8 @@ async function main() {
       console.error(`${progress} ✗ ${player.name}`, error);
     }
   }
+
+  if (transfersSaved) await notifyTransferUpdate();
 
   console.log("");
   console.log("✅ Transfer sync complete");
