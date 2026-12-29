@@ -20,22 +20,41 @@ If using the local URL above, start the API in a separate terminal first. The
 sync commands perform a startup connectivity check and exit immediately when
 the configured API cannot be reached.
 
-## Refreshing cached pages after transfer writes
+## Refreshing the dashboard after imports
 
-The transfer sync API invalidates pages directly. For standalone transfer
-imports, cleanup, deletion and ID backfills, set a long random
-`TRANSFER_REVALIDATE_SECRET` on the deployed app and use the same value
-in the script environment. Set `TRANSFER_REVALIDATE_ORIGIN` on the script
-runner to the app origin that serves the database being updated, for example
-`https://football-transfer-dashboard.vercel.app`. Keep the secret out of
-version control and client-side variables.
+Pages have no timed revalidation. Each detail URL is generated on first
+visit. Deployments and cache eviction can also cause pages to be rebuilt.
 
-After a batch writes transfers, the script sends one authenticated POST to
-`/api/revalidate/transfers`. The next visit rebuilds the homepage, club
-and league directories, and each player, club or league detail page as needed.
-Without either variable the script warns and skips notification. The homepage
-and detail pages still revalidate on request after 24 hours. A failed
-notification does not roll back database writes.
+Before running imports, configure the following server-side variables.
+
+| Variable | Where to set it | Value |
+| --- | --- | --- |
+| `FEED_REVALIDATE_SECRET` | Vercel and script runner | Same long random secret in both environments |
+| `FEED_REVALIDATE_ORIGIN` | Script runner | HTTPS origin serving the same database, e.g. `https://football-transfer-dashboard.vercel.app` |
+| `CRON_SECRET` | Vercel | Separate long random secret for the transfer calendar |
+
+Use the runner's environment or local `.env`. Keep secrets out of version
+control. For local production testing use `http://localhost:3000` and set
+both secrets on the server.
+
+The player and transfer API routes invalidate pages directly. Standalone
+commands send one authenticated POST to `/api/revalidate/feed` after a batch
+writes data, including partial imports. Sync bookkeeping and empty batches
+do not trigger it. Upserts count as writes even if values are identical.
+Metrics refresh player and club details. Stats and injuries also refresh league
+details and the league directory. Other feeds refresh all data-backed pages,
+including the alphabetical player directory. Regeneration waits for a visit.
+
+If notification fails, the database writes remain committed. After correcting
+the configuration or connection, run `npm run cache:refresh` to invalidate
+the pages without repeating the import. Use this command after manual edits
+or external imports that bypass the scripts.
+
+Vercel Cron checks the cached transfer calendar daily at 00:05 UTC. Only
+a transfer becoming effective triggers a refresh of the homepage, club
+details and league details. The first check after calendar invalidation
+or eviction reads Neon. Dates are interpreted in UTC. The browser updates
+ages and contract durations independently of this check.
 
 ## Import scope
 

@@ -42,7 +42,7 @@ export async function getPlayerPageData(
       clubName: history.clubName,
     }));
 
-  return { player, secondaryPositions, marketValueChartData };
+  return { renderedAt: Date.now(), player, secondaryPositions, marketValueChartData };
 }
 
 export async function getPlayerSeasonPerformances(

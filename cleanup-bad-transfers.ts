@@ -1,4 +1,4 @@
-import { notifyTransferUpdate } from "./scripts/notify-transfer-update";
+import { runFeed } from "./scripts/run-feed";
 import { prisma } from "@/lib/prisma";
 
 async function main() {
@@ -9,11 +9,10 @@ async function main() {
     },
   });
 
-  if (result.count) await notifyTransferUpdate();
   console.log(`Deleted ${result.count} bad transfers`);
 }
 
-main()
+runFeed(main)
   .catch((error) => {
     console.error(error);
     process.exitCode = 1;

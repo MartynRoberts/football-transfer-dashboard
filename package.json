@@ -12,6 +12,7 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
+    "cache:refresh": "tsx scripts/run-feed.ts",
     "sync:leagues": "tsx scripts/sync/sync-leagues.ts",
     "sync:clubs": "tsx scripts/sync/sync-clubs.ts",
     "sync:club-profiles": "tsx scripts/sync/sync-club-profiles.ts",

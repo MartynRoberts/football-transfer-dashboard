@@ -16,7 +16,7 @@ interface LeaguePageProps {
 }
 
 // Generate each detail page on its first visit.
-export const revalidate = 86400;
+export const revalidate = false;
 
 export function generateStaticParams() {
   return [];

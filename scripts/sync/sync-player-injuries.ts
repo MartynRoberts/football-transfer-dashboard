@@ -1,3 +1,4 @@
+import { runFeed } from "../run-feed";
 import { prisma } from "@/lib/prisma";
 import { syncPlayerInjuries } from "@/lib/sync/injuries";
 import { TOP_FIVE_LEAGUE_IDS } from "@/lib/sync/scope";
@@ -76,7 +77,7 @@ async function main() {
   }
 }
 
-main()
+runFeed(main, "performance")
   .catch((error) => {
     console.error("Fatal injury sync error:", error);
     process.exitCode = 1;

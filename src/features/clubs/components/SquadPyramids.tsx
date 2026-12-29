@@ -1,3 +1,8 @@
+"use client";
+
+import { useCurrentDate } from "@/lib/use-current-date";
+import { calculateAge } from "@/features/players/lib/age";
+
 interface SquadPyramidPlayer {
   id: string;
   dateOfBirth: Date | string | null;
@@ -7,21 +12,6 @@ interface SquadPyramidPlayer {
 interface PyramidRow {
   label: string;
   count: number;
-}
-
-function calculateAge(dateOfBirth: Date, referenceDate: Date): number {
-  let age = referenceDate.getFullYear() - dateOfBirth.getFullYear();
-
-  const birthdayHasPassed =
-    referenceDate.getMonth() > dateOfBirth.getMonth() ||
-    (referenceDate.getMonth() === dateOfBirth.getMonth() &&
-      referenceDate.getDate() >= dateOfBirth.getDate());
-
-  if (!birthdayHasPassed) {
-    age -= 1;
-  }
-
-  return age;
 }
 
 function parseDateValue(value: Date | string | null): Date | null {
@@ -78,7 +68,7 @@ function buildContractRows(
   players: SquadPyramidPlayer[],
   referenceDate: Date,
 ): PyramidRow[] {
-  const currentYear = referenceDate.getFullYear();
+  const currentYear = referenceDate.getUTCFullYear();
   const counts = new Map<number, number>();
 
   for (const player of players) {
@@ -88,7 +78,7 @@ function buildContractRows(
       continue;
     }
 
-    const expiryYear = contract.getFullYear();
+    const expiryYear = contract.getUTCFullYear();
 
     if (expiryYear < currentYear) {
       continue;
@@ -172,10 +162,12 @@ function PyramidChart({
 
 export default function SquadPyramids({
   players,
+renderedAt,
 }: {
   players: SquadPyramidPlayer[];
+  renderedAt: number;
 }) {
-  const referenceDate = new Date();
+  const referenceDate = useCurrentDate(renderedAt);
 
   const ageRows = buildAgeRows(players, referenceDate);
 

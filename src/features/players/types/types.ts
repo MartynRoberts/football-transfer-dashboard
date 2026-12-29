@@ -109,6 +109,7 @@ export interface SeasonPerformance {
 }
 
 export interface PlayerPageData {
+  renderedAt: number;
   player: PlayerWithPageRelations;
   secondaryPositions: string[];
   marketValueChartData: MarketValueChartPoint[];

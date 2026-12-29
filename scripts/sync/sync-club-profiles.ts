@@ -1,3 +1,4 @@
+import { runFeed } from "../run-feed";
 import { prisma } from "@/lib/prisma";
 import { syncClubProfile } from "@/lib/sync/clubs";
 import { TOP_FIVE_LEAGUE_IDS } from "@/lib/sync/scope";
@@ -35,5 +36,5 @@ export async function syncClubProfiles() {
 }
 
 if (require.main === module) {
-  syncClubProfiles().finally(() => prisma.$disconnect());
+  runFeed(syncClubProfiles).finally(() => prisma.$disconnect());
 }

@@ -1,3 +1,4 @@
+import { runFeed } from "./run-feed";
 import { prisma } from "@/lib/prisma";
 import { syncClubProfile } from "@/lib/sync/clubs";
 
@@ -36,7 +37,7 @@ async function main() {
   console.log("✅ Badge sync complete");
 }
 
-main()
+runFeed(main)
   .catch(console.error)
   .finally(async () => {
     await prisma.$disconnect();

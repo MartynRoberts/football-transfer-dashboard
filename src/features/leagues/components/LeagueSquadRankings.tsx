@@ -1,3 +1,4 @@
+import { CurrentAverageAge } from "./CurrentAverageAge";
 import LeagueIdentity from "./LeagueIdentity";
 import { formatMoney } from "@/features/leagues/utils/analytics-formatters";
 import type { LeagueSquadRow } from "@/features/leagues/types/types";
@@ -29,7 +30,7 @@ export default function LeagueSquadRankings({
         value={(league) =>
           league.averageAge === null
             ? "-"
-            : `${league.averageAge.toFixed(1)} years`
+            : <CurrentAverageAge age={league.averageAge} measuredAt={league.ageMeasuredAt} />
         }
       />
     </div>
@@ -45,7 +46,7 @@ function SquadTable({
   title: string;
   description: string;
   squads: LeagueSquadRow[];
-  value: (league: LeagueSquadRow) => string;
+  value: (league: LeagueSquadRow) => React.ReactNode;
 }) {
   return (
     <section>

@@ -183,6 +183,7 @@ export async function getLeagueAnalytics(): Promise<LeagueAnalyticsData> {
       transfermarktId: league.transfermarktId,
       averageSquadValue:
         league.clubs.length > 0 ? totalSquadValue / league.clubs.length : 0,
+      ageMeasuredAt: now,
       averageAge: playersWithAge > 0 ? totalAge / playersWithAge : null,
       clubCount: league.clubs.length,
       playerCount,
@@ -413,6 +414,7 @@ export async function getLeagueDetailAnalytics(leagueId: string) {
         (sum, player) => sum + (player.marketValue ?? 0),
         0,
       ),
+      ageMeasuredAt: now,
       averageAge:
         playersWithAge.length > 0 ? totalAge / playersWithAge.length : null,
       playerCount: club.players.length,

@@ -9,21 +9,23 @@ import ClubIdentity from "@/features/clubs/components/ClubIdentity";
 import EntityLinkRow from "@/components/ui/EntityLinkRow";
 import PlayerProfileCards from "./PlayerProfileCards";
 import HeightPercentiles from "./HeightPercentiles";
-import { formatContractTimeRemaining } from "@/features/players/lib/contract-duration";
+import { PlayerAge, ContractRemaining } from "./PlayerDates";
+export { calculateAge } from "../lib/age";
 
 interface PlayerHeaderProps {
+  renderedAt: number;
   player: PlayerWithPageRelations;
   secondaryPositions: string[];
   navigation?: ReactNode;
 }
 
 export default function PlayerHeader({
+  renderedAt,
   player,
   secondaryPositions,
   navigation,
 }: PlayerHeaderProps) {
   const nationalityCode = getNationalityCode(player.nationality);
-  const age = player.dateOfBirth ? calculateAge(player.dateOfBirth) : null;
   const club = player.currentClub;
 
   return (
@@ -111,10 +113,10 @@ export default function PlayerHeader({
         />
 
         <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4">
-          {player.dateOfBirth && age !== null && (
+          {player.dateOfBirth && (
             <div className="analytics-panel">
               <div className="text-sm text-secondary">Age</div>
-              <div className="text-xl font-semibold">{age}</div>
+              <div className="text-xl font-semibold"><PlayerAge date={player.dateOfBirth} renderedAt={renderedAt} /></div>
               <div className="mt-1 text-sm text-secondary">
                 Born {player.dateOfBirth.toLocaleDateString("en-GB")}
               </div>
@@ -139,7 +141,7 @@ export default function PlayerHeader({
             </div>
             {player.contract && (
               <div className="mt-1 text-sm text-secondary">
-                {formatContractTimeRemaining(player.contract)}
+                <ContractRemaining date={player.contract} renderedAt={renderedAt} />
               </div>
             )}
           </div>
@@ -149,18 +151,4 @@ export default function PlayerHeader({
       </section>
     </div>
   );
-}
-
-export function calculateAge(dateOfBirth: Date, today = new Date()): number {
-  let age = today.getUTCFullYear() - dateOfBirth.getUTCFullYear();
-  const birthdayHasPassed =
-    today.getUTCMonth() > dateOfBirth.getUTCMonth() ||
-    (today.getUTCMonth() === dateOfBirth.getUTCMonth() &&
-      today.getUTCDate() >= dateOfBirth.getUTCDate());
-
-  if (!birthdayHasPassed) {
-    age -= 1;
-  }
-
-  return age;
 }

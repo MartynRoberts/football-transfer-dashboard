@@ -1,3 +1,4 @@
+import { runFeed } from "../run-feed";
 import { prisma } from "@/lib/prisma";
 import { TOP_FIVE_LEAGUE_IDS, CURRENT_SEASON } from "@/lib/sync/scope";
 import { syncPlayerMetrics } from "../../scripts/sync/player-metrics";
@@ -559,7 +560,7 @@ async function main() {
   }
 }
 
-main()
+runFeed(main, "metrics")
   .catch((error) => {
     console.error("Fatal metrics build error:", error);
     process.exitCode = 1;

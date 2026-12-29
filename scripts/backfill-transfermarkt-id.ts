@@ -1,4 +1,4 @@
-import { notifyTransferUpdate } from "./notify-transfer-update";
+import { runFeed } from "./run-feed";
 import { prisma } from "@/lib/prisma";
 
 async function main() {
@@ -26,11 +26,10 @@ async function main() {
     }
   }
 
-  if (updated) await notifyTransferUpdate();
   console.log(`Updated ${updated} transfers`);
 }
 
-main()
+runFeed(main)
   .catch((error) => {
     console.error(error);
     process.exitCode = 1;
